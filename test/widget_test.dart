@@ -23,6 +23,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.text('字庫搜尋'));
+    await tester.pumpAndSettle();
     expect(find.text('bau53 rhi53'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '胞衣');
     await tester.tap(find.text('四縣腔'));
@@ -49,6 +51,8 @@ void main() {
         },
       ),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('字庫搜尋'));
     await tester.pump();
     await tester.tap(find.text('四縣腔'));
     await tester.pumpAndSettle();
@@ -72,6 +76,8 @@ void main() {
         },
       ),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('字庫搜尋'));
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('重新載入'));
     await tester.pumpAndSettle();

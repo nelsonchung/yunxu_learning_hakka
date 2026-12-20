@@ -4,15 +4,22 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'dictionary.dart';
+import 'learning.dart';
+
+part 'study.dart';
 
 const ink = Color(0xff253e43);
 const jade = Color(0xff266752);
 const mint = Color(0xffb4dfc7);
 
-void main() => runApp(HakkaApp(lookup: Dictionary().search));
+void main() => runApp(
+  HakkaApp(lookup: Dictionary().search, learning: Learning.persistent()),
+);
 
 class HakkaApp extends StatelessWidget {
-  const HakkaApp({super.key, required this.lookup});
+  HakkaApp({super.key, required this.lookup, Learning? learning})
+    : learning = learning ?? Learning();
+  final Learning learning;
   final Lookup lookup;
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -26,12 +33,17 @@ class HakkaApp extends StatelessWidget {
       ),
       scaffoldBackgroundColor: const Color(0xfff6f8f5),
     ),
-    home: DictionaryPage(lookup: lookup),
+    home: StudyHome(lookup: lookup, learning: learning),
   );
 }
 
 class DictionaryPage extends StatefulWidget {
-  const DictionaryPage({super.key, required this.lookup});
+  const DictionaryPage({
+    super.key,
+    required this.lookup,
+    required this.learning,
+  });
+  final Learning learning;
   final Lookup lookup;
   @override
   State<DictionaryPage> createState() => _DictionaryPageState();
@@ -268,11 +280,15 @@ class _DictionaryPageState extends State<DictionaryPage> {
                             ),
                           ],
                         ),
-                        trailing: const Icon(Icons.chevron_right, color: jade),
+                        trailing: Bookmark(widget.learning, accent, row),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute<void>(
-                            builder: (_) => Detail(row: row, accent: accent),
+                            builder: (_) => Detail(
+                              row: row,
+                              accent: accent,
+                              learning: widget.learning,
+                            ),
                           ),
                         ),
                       ),
@@ -303,12 +319,21 @@ String value(Entry row, String key, [String fallback = '']) {
 }
 
 class Detail extends StatelessWidget {
-  const Detail({super.key, required this.row, required this.accent});
+  const Detail({
+    super.key,
+    required this.row,
+    required this.accent,
+    required this.learning,
+  });
+  final Learning learning;
   final Entry row;
   final Accent accent;
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(accent.label)),
+    appBar: AppBar(
+      title: Text(accent.label),
+      actions: [Bookmark(learning, accent, row)],
+    ),
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(

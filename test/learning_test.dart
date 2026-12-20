@@ -1,0 +1,72 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yunxu_learning_hakka/dictionary.dart';
+import 'package:yunxu_learning_hakka/learning.dart';
+
+void main() {
+  const row = {'seq': 2, 'word': '胞衣', 'definition': '胎盤'};
+  late DateTime now;
+  late Learning learning;
+  setUp(() async {
+    now = DateTime(2026, 12, 31, 23, 59);
+    learning = Learning(now: () => now);
+    await learning.toggle(Accent.hailu, row);
+  });
+  test('各腔獨立，取消收藏仍保留紀錄，重新加入從頭開始', () async {
+    await learning.toggle(Accent.sixian, row);
+    expect(learning.cards, hasLength(2));
+    final card = learning.cards.first;
+    await Future.wait([
+      learning.rate(card, Rating.good),
+      learning.rate(card, Rating.easy),
+    ]);
+    expect(learning.history, hasLength(1));
+    expect(learning.cards.first.stage, 1);
+    await learning.toggle(Accent.sixian, row);
+    expect(learning.saved(Accent.sixian, row), isFalse);
+    expect(learning.saved(Accent.hailu, row), isTrue);
+    expect(learning.history.single.accent, Accent.sixian);
+    await learning.toggle(Accent.sixian, row);
+    expect(learning.cards.first.stage, 0);
+  });
+  test('依本機日曆從隔天開始，八次記得後結束', () async {
+    expect(learning.cards.single.isDueOn(now), isFalse);
+    for (final day in [1, 2, 3, 5, 8, 13, 21, 39]) {
+      final card = learning.cards.single;
+      now = DateTime(2027, 1, day);
+      expect(card.due, now);
+      expect(card.isDueOn(now), isTrue);
+      await learning.rate(card, Rating.good);
+    }
+    final finished = learning.cards.single;
+    expect(StudyCard.fromMap(finished.toMap()).due, isNull);
+    expect(finished.isDueOn(DateTime(2028)), isFalse);
+    expect(learning.history, hasLength(8));
+    expect(learning.history.first.date, now);
+  });
+  test('逾期按實際複習日計算，簡單跳級、困難減半、忘記重來', () async {
+    now = DateTime(2027, 1, 10, 9);
+    expect(learning.cards.single.isDueOn(now), isTrue);
+    await learning.rate(learning.cards.single, Rating.easy);
+    expect(learning.cards.single.stage, 2);
+    expect(learning.cards.single.due, DateTime(2027, 1, 12));
+    await learning.rate(learning.cards.single, Rating.hard);
+    expect(learning.cards.single.stage, 2);
+    expect(learning.cards.single.due, DateTime(2027, 1, 11));
+    await learning.rate(learning.cards.single, Rating.forgot);
+    expect(learning.cards.single.stage, 0);
+    expect(learning.cards.single.due, DateTime(2027, 1, 11));
+  });
+  test('SQLite 欄位往返保留原文、腔調、進度與自評', () async {
+    await learning.rate(learning.cards.single, Rating.good);
+    final card = StudyCard.fromMap(learning.cards.single.toMap());
+    expect(card.row, row);
+    expect(card.stage, 1);
+    expect(card.accent, Accent.hailu);
+    expect(card.due, DateTime(2027, 1, 1));
+    final event = ReviewEvent.fromMap(learning.history.single.toMap());
+    expect(event.date, now);
+    expect(event.accent, Accent.hailu);
+    expect(event.word, '胞衣');
+    expect(event.rating, Rating.good);
+  });
+}
