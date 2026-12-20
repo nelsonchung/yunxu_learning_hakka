@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <application
-        android:label="客語辭典"
+        android:label="每日講客"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

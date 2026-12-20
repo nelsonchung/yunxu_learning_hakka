@@ -1,0 +1,502 @@
+{
+  "hailu:6685": {
+    "word": "多謝",
+    "file": "hk0000002320-1-2.mp3",
+    "sha256": "d1973f74e0de535e310f8040abea7594dbafa0da94c41f7a9e7ea315da219b9a"
+  },
+  "sixian:6682": {
+    "word": "多謝",
+    "file": "hk0000002320-1-1.mp3",
+    "sha256": "fc815bd61df3f8ef3d33800250338b2d897180fa186e831804831a63b9e356f3"
+  },
+  "hailu:2275": {
+    "word": "阿爸",
+    "file": "2346-2-1-1-l.mp3",
+    "sha256": "146f6c286185de4a7082dca26607eb751944ee9ec1b2c3f22f5f59be196afb74"
+  },
+  "sixian:2335": {
+    "word": "阿爸",
+    "file": "2346-1-1-1-l.mp3",
+    "sha256": "3aff25a3f6525851d8d125ee5496c2f367ede0b1c75ac556d64a70c0eaad14dc"
+  },
+  "hailu:12094": {
+    "word": "我",
+    "file": "hk0000009708-1-2.mp3",
+    "sha256": "5558f801afc91eb681c4698b80e1ac3b18b76c464e79e7e4ba42fe72c2c9d4ac"
+  },
+  "sixian:12056": {
+    "word": "我",
+    "file": "hk0000009708-1-1.mp3",
+    "sha256": "ade5aa22a104030703f48450da49019a3bc8a3e6858ef1cf82fe60ff50c657d5"
+  },
+  "hailu:13540": {
+    "word": "食",
+    "file": "hk0000011692-1-2.mp3",
+    "sha256": "b9b55dd6d98f127d8dbdd4d5583e2e3d1eac95a2320b88075cb26dfe3bbace64"
+  },
+  "sixian:13481": {
+    "word": "食",
+    "file": "hk0000011692-1-1.mp3",
+    "sha256": "e017c894d3bc17363719de0d82cd976bb6c269760e0d73864bfd59320abaf42a"
+  },
+  "hailu:13954": {
+    "word": "水",
+    "file": "hk0000012276-1-2.mp3",
+    "sha256": "a618e2fd3be90006535a632dab5c654449a2d72d72c3a236b7130eded5f1762c"
+  },
+  "sixian:13886": {
+    "word": "水",
+    "file": "hk0000012276-1-1.mp3",
+    "sha256": "40312c50aaf329744edc9f4ca3fcc3e23f7db59ea7d29e6834dfda1604e5b17c"
+  },
+  "hailu:15729": {
+    "word": "早",
+    "file": "hk0000014659-1-2.mp3",
+    "sha256": "07f9413989412963906b471b0aa8e591255fcf4dee6c1413c86ecf53707d05cc"
+  },
+  "sixian:15630": {
+    "word": "早",
+    "file": "hk0000014659-1-1.mp3",
+    "sha256": "3e88192f0c675fb78aa1ddf09fda097eb18a92af86a43982a4817beb8909795c"
+  },
+  "hailu:2504": {
+    "word": "春聯",
+    "file": "2587-2-1-1-l.mp3",
+    "sha256": "842f52e3df4c6a33eeb7cd7ea0d05ac0c0840797b3b54c98812e74793e0aa82e"
+  },
+  "sixian:2570": {
+    "word": "春聯",
+    "file": "2587-1-1-1-l.mp3",
+    "sha256": "16e218b7e001da394b36e244609f45537bf5df7d8a459ce518c9f62c2f399a10"
+  },
+  "hailu:2765": {
+    "word": "宮廟",
+    "file": "2860-2-1-1-l.mp3",
+    "sha256": "f3fb6bce40b8b1288907483979b4eea470d153609fd605f28253363f8cb17ecc"
+  },
+  "sixian:2841": {
+    "word": "宮廟",
+    "file": "2860-1-1-1-l.mp3",
+    "sha256": "775fbe4f2e535649ddb31f608a74f5033fd5f6e9b24e683a7fb003855e558248"
+  },
+  "hailu:4070": {
+    "word": "甜粄",
+    "file": "4232-2-1-1-l.mp3",
+    "sha256": "5d543934649aff570b93671a8d5eff505391ca52aaaecb60bea8cb9a9c44b054"
+  },
+  "sixian:4205": {
+    "word": "甜粄",
+    "file": "4232-1-1-1-l.mp3",
+    "sha256": "d1f42ad93e77a69d71e22b93550f1c061021fa4ed3aae905981fdcd7b347ccb6"
+  },
+  "hailu:5015": {
+    "word": "鴨",
+    "file": "hk0000000044-1-2.mp3",
+    "sha256": "82e1044469175ee65150892e8bfe9e147dc38b807ccec5d5377e07b6664bb0ce"
+  },
+  "sixian:5020": {
+    "word": "鴨",
+    "file": "hk0000000044-1-1.mp3",
+    "sha256": "ebe4721806b56ee0f60366a54262e018cc023def8a8b04a24b11d4473aa56ed0"
+  },
+  "hailu:5018": {
+    "word": "鴨肉",
+    "file": "hk0000000050-1-2.mp3",
+    "sha256": "f1da1c5dddb60c319c26727fc83c34ade2b7572402aa1d0a108a1ed80a6854e8"
+  },
+  "sixian:5023": {
+    "word": "鴨肉",
+    "file": "hk0000000050-1-1.mp3",
+    "sha256": "a6adaec6515216061458c853ae025023dd4d50e0484d861dbb20eb8d09eb7c8e"
+  },
+  "hailu:5055": {
+    "word": "暗",
+    "file": "hk0000000097-1-2.mp3",
+    "sha256": "a2dda126efdb200eacf61a3e119df10fc24d5c2762f8f1747cd4ccd7202918fa"
+  },
+  "sixian:5060": {
+    "word": "暗",
+    "file": "hk0000000097-1-1.mp3",
+    "sha256": "8beb9cf79700ff203e617a95de0cdf7b1e9f83c9c25ade9d535a57f66b3efc9b"
+  },
+  "hailu:5147": {
+    "word": "拜年",
+    "file": "hk0000000232-1-2.mp3",
+    "sha256": "b87bb0323057e857322b35b421410e1920f40bdc8644ef0cfa28aa4334f98cf8"
+  },
+  "sixian:5154": {
+    "word": "拜年",
+    "file": "hk0000000232-1-1.mp3",
+    "sha256": "5f65b163f8b0b4ef09e55d8fdb5a608c2b08a5d4b15965108cba662b3f199521"
+  },
+  "hailu:5157": {
+    "word": "班車",
+    "file": "hk0000000245-1-2.mp3",
+    "sha256": "0c010f78b6b98cb5992d81d22a95ef7833c0d8b3b10e45d9d4f05208e6943b4f"
+  },
+  "sixian:5164": {
+    "word": "班車",
+    "file": "hk0000000245-1-1.mp3",
+    "sha256": "6e8b451bcca131a7f63f42d2ae21d49609aced836b05396804b0487c218ab102"
+  },
+  "hailu:5161": {
+    "word": "斑馬",
+    "file": "hk0000000251-1-2.mp3",
+    "sha256": "cd6383f66c5867d8dc3bf20286c8bdfe6429e7a3d8c06ad5ff5d721bce6dd14b"
+  },
+  "sixian:5168": {
+    "word": "斑馬",
+    "file": "hk0000000251-1-1.mp3",
+    "sha256": "d98b5603a3c8b4a2b1286fd55ca5b3d7abda05b3604452bdda5cf0e31d43094d"
+  },
+  "hailu:5204": {
+    "word": "包仔",
+    "file": "hk0000000315-1-2.mp3",
+    "sha256": "5d2785eecf8ea23f5ead8cc9cc2809a41d5b5d12a228e90b7234f11879d0123e"
+  },
+  "sixian:5210": {
+    "word": "包仔",
+    "file": "hk0000000315-1-1.mp3",
+    "sha256": "0b7feb4ebc16fd2371e312d5dd5e2b88f21e7ee46cc714584ad5084cc63857f9"
+  },
+  "hailu:5212": {
+    "word": "飽",
+    "file": "hk0000000336-1-2.mp3",
+    "sha256": "20657203e933d2348f5ebf5594d587390c8751adaf236f93837286fb5c8f37e2"
+  },
+  "sixian:5218": {
+    "word": "飽",
+    "file": "hk0000000336-1-1.mp3",
+    "sha256": "1531cb9d8efd49fea5277dba4e54928f026bfe097694be34290ae180c41d6252"
+  },
+  "hailu:14992": {
+    "word": "屋下",
+    "file": "hk0000013713-1-2.mp3",
+    "sha256": "9a3ee32a3dffbabdc08c18051711ae7384de73f2f766892f06e4433b5a0adbb6"
+  },
+  "sixian:14907": {
+    "word": "屋下",
+    "file": "hk0000013713-1-1.mp3",
+    "sha256": "4bd324296c9fcf4f80798cf94b2ac3b53e02a3607028b62272b5a62e94430433"
+  },
+  "hailu:10983": {
+    "word": "媽",
+    "file": "hk0000008200-1-2.mp3",
+    "sha256": "560cb08090e781bc684a03488dfc3a409b55602c22bc9e1cbddad71e8d47973b"
+  },
+  "sixian:10967": {
+    "word": "媽",
+    "file": "hk0000008200-1-1.mp3",
+    "sha256": "d910a8e1ee0d4cb400d13f9132e0ba1eeb036c64e13afd1a679b9e12e1c43ec3"
+  },
+  "hailu:7922": {
+    "word": "狗",
+    "file": "hk0000004027-1-2.mp3",
+    "sha256": "e813667100db662bff8c0e1c84b117124a33cb638cfe8b6684f34a544239ab4c"
+  },
+  "sixian:7912": {
+    "word": "狗",
+    "file": "hk0000004027-1-1.mp3",
+    "sha256": "0593a51c103cb27852b4a635e255a1f2df0b3f524c4456fc480d57d847aa60eb"
+  },
+  "hailu:11161": {
+    "word": "貓",
+    "file": "hk0000008425-1-2.mp3",
+    "sha256": "543789c4bc5056ba5b08d02b89a9179fd64be348278cf2d5b272e95e892b12e8"
+  },
+  "sixian:11144": {
+    "word": "貓",
+    "file": "hk0000008425-1-1.mp3",
+    "sha256": "2d092eb57d2b34bfd05561d54f3f0e72ef69dcd26eb21564cc7ea7e774b99ba9"
+  },
+  "hailu:12049": {
+    "word": "牛",
+    "file": "hk0000009636-1-2.mp3",
+    "sha256": "533769e9117f96b990fe7a3e52ab1ca7f3c277d4f53209c728ac3db3a3cdb9e6"
+  },
+  "sixian:12012": {
+    "word": "牛",
+    "file": "hk0000009636-1-1.mp3",
+    "sha256": "20fc9a32510f99137f0aa66e73135ac4587dd486c5837d5da743b294e0fd2c06"
+  },
+  "hailu:9489": {
+    "word": "羊",
+    "file": "hk0000006160-1-2.mp3",
+    "sha256": "0f26a2a35974bbc7713bbbd056223c457ca6839a2c21467eca17d44e8deca982"
+  },
+  "sixian:9464": {
+    "word": "羊",
+    "file": "hk0000006160-1-1.mp3",
+    "sha256": "b3137771913820acbc9ce18a70ffde52e82d814eb8f352cfdd8b41fac90a360c"
+  },
+  "hailu:15933": {
+    "word": "豬",
+    "file": "hk0000014918-1-2.mp3",
+    "sha256": "6c753be49f0d914fbdb6c5bf665e30767bbf3d668fa4086cf2f1a02b7c242a63"
+  },
+  "sixian:15833": {
+    "word": "豬",
+    "file": "hk0000014918-1-1.mp3",
+    "sha256": "93263f885f36f8e7da4a43e10da914ed56fa82cb81ea70db42e5518a994000db"
+  },
+  "hailu:10972": {
+    "word": "馬",
+    "file": "hk0000008188-1-2.mp3",
+    "sha256": "9c0f640883fd20657e4b23ea5eea061a102ff7ff62a32a17baba3d00a88ddca4"
+  },
+  "sixian:10956": {
+    "word": "馬",
+    "file": "hk0000008188-1-1.mp3",
+    "sha256": "2e2afe6b3c4cdc0d2157609d9918480f59a946f6b23ced38825a61436b93fff5"
+  },
+  "hailu:11677": {
+    "word": "魚",
+    "file": "hk0000009123-1-2.mp3",
+    "sha256": "072f589360efd1cccb5b4dd755d0bb2e5109238949b716a543ef27bd6e6ea83f"
+  },
+  "sixian:11655": {
+    "word": "魚",
+    "file": "hk0000009123-1-1.mp3",
+    "sha256": "084889ef6aa0c22253f47edb3e9281ff028587acb86c913afff76f349a634268"
+  },
+  "hailu:11201": {
+    "word": "米",
+    "file": "hk0000008473-1-2.mp3",
+    "sha256": "4b38994a2f8d9eb0fd0a282375a80c25bdd19e3b3044338f0e8bff321e07d1e6"
+  },
+  "sixian:11183": {
+    "word": "米",
+    "file": "hk0000008473-1-1.mp3",
+    "sha256": "356894278a319b04bdbb88f0483a25c0326e5f998ce2746d02a69c655405a47a"
+  },
+  "hailu:5573": {
+    "word": "茶",
+    "file": "hk0000000831-1-2.mp3",
+    "sha256": "26f58f046165234189d3c520aeba345015de87abe25ff6b8d7fd32bc00ae3bea"
+  },
+  "sixian:5576": {
+    "word": "茶",
+    "file": "hk0000000831-1-1.mp3",
+    "sha256": "edea8903231a15fc38a64bae0dd9faff5271b26b3ae9cbd0fe6fd1950bc996c9"
+  },
+  "hailu:6010": {
+    "word": "菜",
+    "file": "hk0000001413-1-2.mp3",
+    "sha256": "f278cacebe7e2a15f593aeda6ad3f4dacbbaf230b0f2af2b90908d6734130a02"
+  },
+  "sixian:6013": {
+    "word": "菜",
+    "file": "hk0000001413-1-1.mp3",
+    "sha256": "920c4d1cf17e7d75660aa03ea2f2b608ccc3d9678ef56144ad1a6f34ff9f6aee"
+  },
+  "hailu:7947": {
+    "word": "今晡日",
+    "file": "hk0000004062-1-2.mp3",
+    "sha256": "f531b60fb2e6caac896dbd302dc4a465285bf4230b506b462484587dc03c1ca8"
+  },
+  "sixian:7937": {
+    "word": "今晡日",
+    "file": "hk0000004062-1-1.mp3",
+    "sha256": "dcb383932073fdc6dfe248959394c14a0843a45d4bdef5ef1403f8f7bc5fc2d2"
+  },
+  "hailu:14351": {
+    "word": "天光日",
+    "file": "hk0000012894-1-2.mp3",
+    "sha256": "f8933aa769de20682cd1766ea501c71a0a30362eab29247988deb6e46f3b1176"
+  },
+  "sixian:14277": {
+    "word": "天光日",
+    "file": "hk0000012894-1-1.mp3",
+    "sha256": "1a3ddb637044ac8d816613a318ef41dd1787d1d082a7d28de72675ae0fb8ea1f"
+  },
+  "hailu:5930": {
+    "word": "昨晡日",
+    "file": "hk0000001302-1-2.mp3",
+    "sha256": "2917e5c6ee83532f8eaf9fb27a0fe24689ccdeaea3776660bfd11fd85b16054a"
+  },
+  "sixian:5932": {
+    "word": "昨晡日",
+    "file": "hk0000001302-1-1.mp3",
+    "sha256": "638a16921e3f05fa067eb0bf4cf80873ee2d4ba40b49344838f04a53a1f3a568"
+  },
+  "hailu:9206": {
+    "word": "夜",
+    "file": "hk0000005787-1-2.mp3",
+    "sha256": "e6e15025da466e9270624cb0c651fe1bc4987cdd42d91f9ae3f70dde3693f5f0"
+  },
+  "sixian:9180": {
+    "word": "夜",
+    "file": "hk0000005787-1-1.mp3",
+    "sha256": "8f51f33f5132f7937ecdb1fc11756ed48019ab04257b9f95d44c570fff51883b"
+  },
+  "hailu:15985": {
+    "word": "晝",
+    "file": "hk0000015011-1-2.mp3",
+    "sha256": "ed310b75a5ba721eb8c74d13dac9446c18ab7f78024ab67a5bdd2d8bbe7edebf"
+  },
+  "sixian:15885": {
+    "word": "晝",
+    "file": "hk0000015011-1-1.mp3",
+    "sha256": "b4ad2f9036e83c1c8b803affbde136bc4f75664c2de86c2f28958316108d30f5"
+  },
+  "hailu:11884": {
+    "word": "日",
+    "file": "hk0000009401-1-2.mp3",
+    "sha256": "baf47a0aa2bf4e03304b47278f07e7a5c8227fd4702db883f3107c0012d24ae8"
+  },
+  "sixian:11856": {
+    "word": "日",
+    "file": "hk0000009401-1-1.mp3",
+    "sha256": "67c9b111ab610fb56de9069ccc2417098a264f571fc158de0bc2f9e9ea61a968"
+  },
+  "hailu:11902": {
+    "word": "月",
+    "file": "hk0000009429-1-2.mp3",
+    "sha256": "69b40f8a7114d305d59246ecd17acb8951a5595c7e5eec5ed06033ac35d54d6e"
+  },
+  "sixian:11875": {
+    "word": "月",
+    "file": "hk0000009429-1-1.mp3",
+    "sha256": "6750728b2ea09aa10bec9ad9bab1a6a36f6fba79cccb714c4b997faed831eacb"
+  },
+  "hailu:11919": {
+    "word": "年",
+    "file": "hk0000009469-1-2.mp3",
+    "sha256": "f8b4c7ab0e9409ebbed16637d53c87c3c9aeb018339dd56f1f8122864dd8e0bd"
+  },
+  "sixian:11893": {
+    "word": "年",
+    "file": "hk0000009469-1-1.mp3",
+    "sha256": "979b2c9b875b39fafe1fd676dbeb35bc0f230f66a521ed03c94106e49a98176c"
+  },
+  "hailu:12942": {
+    "word": "秋天",
+    "file": "hk0000010883-1-2.mp3",
+    "sha256": "0fa4234fc33bb0c82bf02e145de6d2a89459b65756b2d1e5b70562555b274809"
+  },
+  "sixian:12897": {
+    "word": "秋天",
+    "file": "hk0000010883-1-1.mp3",
+    "sha256": "7d37ea2a3777704752416edc19ff309da034d7360ed7876a4ca5ac31835e0352"
+  },
+  "hailu:9154": {
+    "word": "雨",
+    "file": "hk0000005719-1-2.mp3",
+    "sha256": "97c097d0e444801aa75e987dc50033f23c02f4cbbece5dac1355af020c796688"
+  },
+  "sixian:9125": {
+    "word": "雨",
+    "file": "hk0000005719-1-1.mp3",
+    "sha256": "b05850b8a1d5a62eb9652d3fe50cdc54e03885d211b3b59adf0cadcccf26ddfe"
+  },
+  "hailu:13121": {
+    "word": "山",
+    "file": "hk0000011114-1-2.mp3",
+    "sha256": "6dad5cf80b143b6605562f9efe659ef84db06a4decec9c29c781e7a15c415d0c"
+  },
+  "sixian:13073": {
+    "word": "山",
+    "file": "hk0000011114-1-1.mp3",
+    "sha256": "baf4608d4f7b9767fb6dba1eaae1b37e1f84a08ddc0f8995b3036b499e9dc84c"
+  },
+  "hailu:8957": {
+    "word": "河",
+    "file": "hk0000005460-1-2.mp3",
+    "sha256": "de941f0e20ece333300c332e548cfff5ab1cbb3b92851e38f61bd6791eee244f"
+  },
+  "sixian:8929": {
+    "word": "河",
+    "file": "hk0000005460-1-1.mp3",
+    "sha256": "1656f140aad5eaf8c2204fb272e6d54c4e0acd7d90f22e40664ba4b209278820"
+  },
+  "hailu:9024": {
+    "word": "海",
+    "file": "hk0000005562-1-2.mp3",
+    "sha256": "7f43a0794e905eab886fa6ed6a6a5ff4a0ca54e5ad69a326e4314798d92a8a96"
+  },
+  "sixian:8997": {
+    "word": "海",
+    "file": "hk0000005562-1-1.mp3",
+    "sha256": "2d5d10acfe92e6560c6b1a3a30ea709c2b44e9436cd005c88e1d87b95416c37b"
+  },
+  "hailu:13916": {
+    "word": "樹",
+    "file": "hk0000012212-1-2.mp3",
+    "sha256": "546c5ab96df6279b2582dbc4d926d6656b4fb9b0a182e6f7c85f4e04c677e4e1"
+  },
+  "sixian:13849": {
+    "word": "樹",
+    "file": "hk0000012212-1-1.mp3",
+    "sha256": "48ca6f8415816b36eac6fb63a903ff0d355284b9bdea792e21de86386eae55fc"
+  },
+  "hailu:15524": {
+    "word": "走",
+    "file": "hk0000014401-1-2.mp3",
+    "sha256": "834c2d386bfa89ac035d30f8832b93c29746cc9f716787398ca1fda4ddadd124"
+  },
+  "sixian:15426": {
+    "word": "走",
+    "file": "hk0000014401-1-1.mp3",
+    "sha256": "f7d2a1b6b360238c9f9d49e017e9a0ac5220d00a6eab1c772e684fe160611b8a"
+  },
+  "hailu:10838": {
+    "word": "來",
+    "file": "hk0000007995-1-2.mp3",
+    "sha256": "155cd6cf29d82f665314c46973b4e38f066fb9137a35b62eefa6a4233a379f89"
+  },
+  "sixian:10818": {
+    "word": "來",
+    "file": "hk0000007995-1-1.mp3",
+    "sha256": "066130e164ebc33c437820dc8c002b1e38e63f2ab71bbf742f51ef42884541e7"
+  },
+  "hailu:8776": {
+    "word": "去",
+    "file": "hk0000005206-1-2.mp3",
+    "sha256": "793c2023b6e13b53ab74ad918e3a50036bebf13db0fc98c3a98ff6974d8c02eb"
+  },
+  "sixian:8747": {
+    "word": "去",
+    "file": "hk0000005206-1-1.mp3",
+    "sha256": "4c21c50e19a84523fe377e00cf4c4df2c8dc871dc68bf092017258a43ec52d75"
+  },
+  "hailu:10220": {
+    "word": "看",
+    "file": "hk0000007167-1-2.mp3",
+    "sha256": "c55caad6b112fb625898e8be11337edb040a8130ac6fe9b398f2d1c91f0238ca"
+  },
+  "sixian:10194": {
+    "word": "看",
+    "file": "hk0000007167-1-1.mp3",
+    "sha256": "69fca8aa788190dfce611046900a8c7521e615e969de48c8e7a3fadfa4e082fe"
+  },
+  "hailu:14183": {
+    "word": "聽",
+    "file": "hk0000012614-1-2.mp3",
+    "sha256": "842f50efb4e118b227e279c9735b55eaf60b479426ad178d68a282e1bd90fa81"
+  },
+  "sixian:14115": {
+    "word": "聽",
+    "file": "hk0000012614-1-1.mp3",
+    "sha256": "d91cde0bf70fb56d6f96f2d605e12e7b507a9c4a5ca3028e57789673fb22d679"
+  },
+  "hailu:8292": {
+    "word": "講",
+    "file": "hk0000004541-1-2.mp3",
+    "sha256": "b9c88518d0479b532ec7f8bad5970b054721b54c2439fe1546dde02765319751"
+  },
+  "sixian:8274": {
+    "word": "講",
+    "file": "hk0000004541-1-1.mp3",
+    "sha256": "5138a4b428e7f228e5693dc905e68c42f5f024f6b8f760523486ce417404a540"
+  },
+  "hailu:13375": {
+    "word": "笑",
+    "file": "hk0000011463-1-2.mp3",
+    "sha256": "35bca66350d6edfd7d8d180d379d714c1542b7d2181882c16829fe6a7c18e001"
+  },
+  "sixian:13322": {
+    "word": "笑",
+    "file": "hk0000011463-1-1.mp3",
+    "sha256": "370ec9bda21ef2cd6d5a9d03927f0e667cf7016f0981df7b87111be580daf5a1"
+  }
+}

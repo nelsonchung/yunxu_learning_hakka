@@ -185,14 +185,7 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                         ),
                       ),
                     ),
-                    IconButton(
-                      tooltip: '資料來源與授權',
-                      onPressed: () => showDialog<void>(
-                        context: context,
-                        builder: (_) => const SourcesDialog(),
-                      ),
-                      icon: const Icon(Icons.info_outline),
-                    ),
+                    SettingsButton(book),
                   ],
                 );
               }
@@ -389,6 +382,7 @@ class _DeckState extends State<Deck> {
                             value(row, 'pronunciation', '未收錄音讀'),
                             style: const TextStyle(color: jade, fontSize: 20),
                           ),
+                          PracticeButton(widget.book, card.accent, row),
                           const Divider(height: 36),
                           Text(
                             value(row, 'definition', '未收錄釋義'),

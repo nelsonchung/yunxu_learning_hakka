@@ -1,6 +1,16 @@
-# Yunxu 客語學習 v0.2
+# 每日講客 v0.3
 
 Flutter 離線學習版整合文字辭典、單字卡與間隔複習。支援海陸腔和四縣腔，預設海陸腔。切換時保留查詢內容。可輸入詞目、華語釋義、原始數字調值拼音或不帶調值的拼音，例如「胞衣」、「胎盤」、「bau53 rhi53」與「bau rhi」。每次載入 40 筆，點選詞條可查看例句及資料來源。
+
+## 聽原音與錄音跟讀
+
+iOS 與 Android 各可離線播放海陸腔、四縣腔各 50 筆教育部真人原音。到「字庫搜尋」找「多謝」或「阿爸」，打開詞條詳情，或在單字卡翻面後練習。完整清單見[原音索引](assets/voice/index.json)。未收錄的詞條仍可自行跟讀，不借用其他腔調的錄音。
+
+1. 播放原音，聽清楚音讀與聲調。
+2. 點選錄音並允許麥克風權限，跟著念一次。可提前停止，最長 30 秒。
+3. 回放自己的聲音，再聽原音比較。右上角「設定」可切換錄音結束後自動回放。
+
+錄音只暫存在本機，可手動刪除。離開練習或切到背景時會清除。App 不上傳錄音，也不提供發音評分。拒絕麥克風權限仍可聽原音。
 
 ## 從收藏到複習
 
@@ -57,6 +67,6 @@ flutter build macos --debug -t lib/main.dart
 
 ## 來源
 
-© 中華民國教育部[《臺灣客語辭典》](https://hakkadict.moe.edu.tw/resource_download/)，依[創用 CC 姓名標示─禁止改作 3.0 臺灣](https://creativecommons.org/licenses/by-nd/3.0/tw/)使用。詳見[授權查核](docs/dictionary-license.md)。本版未包含音檔或雲端服務。
+© 中華民國教育部[《臺灣客語辭典》](https://hakkadict.moe.edu.tw/resource_download/)，依[創用 CC 姓名標示─禁止改作 3.0 臺灣](https://creativecommons.org/licenses/by-nd/3.0/tw/)使用。詳見[授權查核](docs/dictionary-license.md)。文字與隨附的原始 MP3 均受上述授權規範。學習與跟讀無需雲端服務。
 
 客語字形使用[霞鶩文楷繁體版](https://github.com/lxgw/LxgwWenkaiTC)，原始字型隨附 [SIL OFL 1.1](assets/fonts/OFL.txt)。

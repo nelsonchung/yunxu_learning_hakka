@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import 'dictionary.dart';
 import 'learning.dart';
 
 part 'study.dart';
+part 'voice.dart';
 
 const ink = Color(0xff253e43);
 const jade = Color(0xff266752);
@@ -23,7 +26,7 @@ class HakkaApp extends StatelessWidget {
   final Lookup lookup;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: '客語辭典',
+    title: '每日講客',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(
@@ -156,7 +159,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
                             const SizedBox(width: 10),
                             const Expanded(
                               child: Text(
-                                '客語辭典',
+                                '每日講客',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 25,
@@ -165,14 +168,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
                                 ),
                               ),
                             ),
-                            IconButton(
-                              tooltip: '資料來源與授權',
-                              onPressed: () => showDialog<void>(
-                                context: context,
-                                builder: (_) => const SourcesDialog(),
-                              ),
-                              icon: const Icon(Icons.info_outline, color: mint),
-                            ),
+                            SettingsButton(widget.learning, color: mint),
                           ],
                         ),
                         const SizedBox(height: 14),
@@ -354,6 +350,7 @@ class Detail extends StatelessWidget {
                   value(row, 'pronunciation', '未收錄音讀'),
                   style: const TextStyle(fontSize: 21, color: jade),
                 ),
+                PracticeButton(learning, accent, row),
                 for (final field in const {
                   'pos': '詞性',
                   'dialect': '方言點',
@@ -408,7 +405,7 @@ class SourcesDialog extends StatelessWidget {
     scrollable: true,
     title: const Text('資料來源與授權'),
     content: const SelectableText(
-      '© 中華民國教育部《臺灣客語辭典》\n海陸腔、四縣腔文字資料\nhttps://hakkadict.moe.edu.tw/resource_download/\n\n創用 CC 姓名標示─禁止改作 3.0 臺灣\nhttps://creativecommons.org/licenses/by-nd/3.0/tw/\n\n原文轉存為離線資料庫。搜尋索引另建，未收錄音檔。\n\n霞鶩文楷繁體版 © 2022–2026 The LXGW WenKai Project Authors · SIL OFL 1.1',
+      '© 中華民國教育部《臺灣客語辭典》\n海陸腔、四縣腔文字與原音\nhttps://hakkadict.moe.edu.tw/directions/\nhttps://hakkadict.moe.edu.tw/resource_download/\n\n創用 CC 姓名標示─禁止改作 3.0 臺灣\nhttps://creativecommons.org/licenses/by-nd/3.0/tw/\n\n原文轉存為離線資料庫。搜尋索引另建。原音未剪輯，原檔來源見跟讀頁。\n\n霞鶩文楷繁體版 © 2022–2026 The LXGW WenKai Project Authors · SIL OFL 1.1',
     ),
     actions: [
       TextButton(

@@ -102,6 +102,16 @@ class Learning extends ChangeNotifier {
   final DateTime Function() _now;
   final bool _persistent;
   Database? _db;
+  bool _autoReplay = false;
+  bool get autoReplay => _autoReplay;
+  Future<void> setAutoReplay(bool enabled) => _run(() async {
+    await _database?.insert('preferences', {
+      'name': 'autoReplay',
+      'enabled': enabled ? 1 : 0,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    _autoReplay = enabled;
+    notifyListeners();
+  });
   final _cards = <(Accent, int), StudyCard>{};
   final _events = <ReviewEvent>[];
   List<StudyCard> get cards =>
@@ -132,6 +142,15 @@ class Learning extends ChangeNotifier {
         word TEXT NOT NULL, rating TEXT NOT NULL)''');
       },
     );
+    await db.execute(
+      'CREATE TABLE IF NOT EXISTS preferences (name TEXT PRIMARY KEY, enabled INTEGER NOT NULL)',
+    );
+    _autoReplay =
+        (await db.query(
+          'preferences',
+          where: "name = 'autoReplay'",
+        )).firstOrNull?['enabled'] ==
+        1;
     final rows = (await db.query(
       'cards',
       orderBy: 'rowid',
