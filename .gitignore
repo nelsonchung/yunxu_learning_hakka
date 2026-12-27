@@ -52,3 +52,4 @@ app.*.map.json
 /assets/dictionary/
 __pycache__/
 .omx/
+/voice-packs/

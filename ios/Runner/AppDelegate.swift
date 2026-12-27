@@ -1,4 +1,5 @@
 import AVFoundation
+import CryptoKit
 import Flutter
 import UIKit
 
@@ -54,6 +55,19 @@ private final class VoicePractice: NSObject, AVAudioPlayerDelegate {
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     switch call.method {
+    case "packDirectory", "packSha256":
+      DispatchQueue.global(qos: .utility).async {
+        do {
+          let directory = try Self.packDirectory()
+          let value = call.method == "packDirectory"
+            ? directory.path : try Self.packHash(call.arguments as? String, under: directory)
+          DispatchQueue.main.async { result(value) }
+        } catch {
+          DispatchQueue.main.async {
+            result(FlutterError(code: "pack_io", message: "無法存取語音包", details: nil))
+          }
+        }
+      }
     case "clear":
       clear()
       result(nil)
@@ -98,6 +112,33 @@ private final class VoicePractice: NSObject, AVAudioPlayerDelegate {
     default:
       result(FlutterMethodNotImplemented)
     }
+  }
+
+  private static func packDirectory() throws -> URL {
+    let manager = FileManager.default
+    let support = try manager.url(
+      for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+    var directory = support.appendingPathComponent("voice-packs", isDirectory: true)
+    try manager.createDirectory(at: directory, withIntermediateDirectories: true)
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try directory.setResourceValues(values)
+    return directory.resolvingSymlinksInPath()
+  }
+
+  private static func packHash(_ path: String?, under directory: URL) throws -> String {
+    guard let path, path.hasPrefix("/") else { throw CocoaError(.fileReadInvalidFileName) }
+    let url = URL(fileURLWithPath: path).resolvingSymlinksInPath()
+    guard url.path.hasPrefix(directory.path + "/"),
+          try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true
+    else { throw CocoaError(.fileReadNoPermission) }
+    let file = try FileHandle(forReadingFrom: url)
+    defer { try? file.close() }
+    var hash = SHA256()
+    while let data = try file.read(upToCount: 32768), !data.isEmpty {
+      hash.update(data: data)
+    }
+    return hash.finalize().map { String(format: "%02x", $0) }.joined()
   }
 
   private func start(_ result: FlutterResult) {

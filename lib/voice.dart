@@ -60,11 +60,27 @@ class SettingsButton extends StatelessWidget {
                     '按下錄音才會使用麥克風，每次最長 30 秒。錄音只暫存在本機，重錄、離開跟讀或切到背景時清除，不會上傳。',
                   ),
                 ),
+                ListTile(
+                  leading: const Icon(Icons.download_for_offline_outlined),
+                  title: const Text('離線語音管理'),
+                  subtitle: Text(
+                    _mobile ? '下載海陸腔、四縣腔原音或管理使用空間。' : '分腔下載支援 iOS 與 Android。',
+                  ),
+                  onTap: !_mobile
+                      ? null
+                      : () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                VoicePackPage(manager: VoicePacks.shared),
+                          ),
+                        ),
+                ),
                 FutureBuilder(
                   future: _samples,
                   builder: (_, snapshot) => ExpansionTile(
                     title: const Text('離線真人發音'),
-                    subtitle: const Text('在字庫搜尋以下詞目，或翻開單字卡練習。'),
+                    subtitle: const Text('以下 50 個詞目已內建兩腔原音，無需下載。'),
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(16),
@@ -107,22 +123,35 @@ class PracticeButton extends StatelessWidget {
     return FutureBuilder(
       future: _samples,
       builder: (context, snapshot) {
-        final file = sampleFor(snapshot.data ?? {}, accent, row);
-        return OutlinedButton.icon(
-          icon: Icon(file == null ? Icons.mic_none : Icons.volume_up_outlined),
-          label: Text(file == null ? '錄音跟讀' : '聽原音與跟讀'),
-          onPressed: () => showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            showDragHandle: true,
-            builder: (_) => VoicePractice(
-              title: '${accent.label} · ${row['word']}',
-              pronunciation: value(row, 'pronunciation'),
-              file: file,
-              autoReplay: book.autoReplay,
-            ),
-          ),
+        final bundled = sampleFor(snapshot.data ?? {}, accent, row);
+        final packs = VoicePacks.shared;
+        return ListenableBuilder(
+          listenable: packs,
+          builder: (context, _) {
+            final files = packs.available(accent, row);
+            return OutlinedButton.icon(
+              icon: Icon(
+                bundled == null && files.isEmpty
+                    ? Icons.mic_none
+                    : Icons.volume_up_outlined,
+              ),
+              label: Text(bundled == null && files.isEmpty ? '錄音跟讀' : '聽原音與跟讀'),
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                showDragHandle: true,
+                builder: (_) => VoicePractice(
+                  title: '${accent.label} · ${row['word']}',
+                  pronunciation: value(row, 'pronunciation'),
+                  file: bundled,
+                  downloaded: files,
+                  accent: accent,
+                  autoReplay: book.autoReplay,
+                ),
+              ),
+            );
+          },
         );
       },
     );
@@ -135,10 +164,14 @@ class VoicePractice extends StatefulWidget {
     required this.title,
     required this.pronunciation,
     required this.file,
+    this.downloaded = const [],
+    this.accent,
     required this.autoReplay,
   });
   final String title, pronunciation;
   final String? file;
+  final List<String> downloaded;
+  final Accent? accent;
   final bool autoReplay;
   @override
   State<VoicePractice> createState() => _VoicePracticeState();
@@ -185,7 +218,7 @@ class _VoicePracticeState extends State<VoicePractice>
     super.dispose();
   }
 
-  Future<void> run(String method) async {
+  Future<void> run(String method, [String? downloaded]) async {
     final token = ++epoch;
     timer?.cancel();
     setState(() {
@@ -194,7 +227,10 @@ class _VoicePracticeState extends State<VoicePractice>
     });
     try {
       String? path;
-      if (method == 'sample') {
+      if (downloaded != null) {
+        path = await VoicePacks.shared.playbackPath(widget.accent!, downloaded);
+        if (epoch != token) return;
+      } else if (method == 'sample') {
         final data = await rootBundle.load('assets/voice/${widget.file}');
         final file = File('${Directory.systemTemp.path}/${widget.file}');
         await file.writeAsBytes(
@@ -263,6 +299,15 @@ class _VoicePracticeState extends State<VoicePractice>
                 icon: const Icon(Icons.stop),
                 label: Text(pending == 'sample' ? '停止原音' : '停止回放'),
               )
+            else if (widget.downloaded.isNotEmpty)
+              for (final (i, name) in widget.downloaded.indexed)
+                OutlinedButton.icon(
+                  onPressed: idle ? () => run('sample', name) : null,
+                  icon: const Icon(Icons.volume_up),
+                  label: Text(
+                    widget.downloaded.length == 1 ? '播放真人原音' : '播放原音 ${i + 1}',
+                  ),
+                )
             else if (widget.file != null)
               OutlinedButton.icon(
                 onPressed: idle ? () => run('sample') : null,
@@ -307,10 +352,13 @@ class _VoicePracticeState extends State<VoicePractice>
               ),
             const SizedBox(height: 10),
             const Text('限時 30 秒，錄音僅存本機。離開跟讀或切到背景即清除。'),
-            if (widget.file != null) ...[
+            for (final source in [
+              if (widget.file != null) widget.file!,
+              ...widget.downloaded,
+            ]) ...[
               const Divider(),
               SelectableText(
-                '教育部《臺灣客語辭典》 · CC BY-ND 3.0 TW\nhttps://hakkadict.moe.edu.tw/static/audio/${widget.file}\nhttps://creativecommons.org/licenses/by-nd/3.0/tw/',
+                '教育部《臺灣客語辭典》 · CC BY-ND 3.0 TW\nhttps://hakkadict.moe.edu.tw/static/audio/$source\nhttps://creativecommons.org/licenses/by-nd/3.0/tw/',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],

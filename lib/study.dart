@@ -59,6 +59,7 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     ready = book.load();
+    if (_mobile) unawaited(VoicePacks.shared.load());
     WidgetsBinding.instance.addObserver(this);
     scheduleRefresh();
   }
@@ -80,6 +81,11 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) refresh();
+    if (_mobile && state == AppLifecycleState.paused) {
+      for (final accent in Accent.values) {
+        VoicePacks.shared.pause(accent);
+      }
+    }
   }
 
   @override

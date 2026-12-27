@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dictionary.dart';
 import 'learning.dart';
+import 'voice_packs.dart';
+import 'voice_pack_page.dart';
 
 part 'study.dart';
 part 'voice.dart';

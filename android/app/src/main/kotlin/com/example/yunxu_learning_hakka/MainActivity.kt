@@ -10,8 +10,11 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.Result
 import java.io.File
+import java.security.MessageDigest
+import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
+    private val packQueue = Executors.newSingleThreadExecutor()
     private val recording by lazy { File(cacheDir, "shadowing.m4a") }
     private var recorder: MediaRecorder? = null
     private var player: MediaPlayer? = null
@@ -25,6 +28,17 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "hakka/voice")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
+                    "packDirectory", "packSha256" -> packQueue.execute {
+                        try {
+                            val directory = File(noBackupFilesDir, "voice-packs").canonicalFile
+                            check(directory.mkdirs() || directory.isDirectory)
+                            val value = if (call.method == "packDirectory") directory.path
+                                else packHash(directory, call.arguments as String)
+                            runOnUiThread { result.success(value) }
+                        } catch (_: Exception) {
+                            runOnUiThread { result.error("pack_io", "無法存取語音包", null) }
+                        }
+                    }
                     "start" -> {
                         if (!foreground || permission != null || recorder != null) {
                             result.error("failed", "目前無法錄音", null)
@@ -61,6 +75,21 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun packHash(directory: File, path: String): String {
+        val file = File(path).canonicalFile
+        require(File(path).isAbsolute && file.path.startsWith(directory.path + "/") && file.isFile)
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(32 * 1024)
+        file.inputStream().use { input ->
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     override fun onRequestPermissionsResult(
@@ -150,6 +179,11 @@ class MainActivity : FlutterActivity() {
         foreground = false
         clear()
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        packQueue.shutdown()
     }
 
     private companion object {

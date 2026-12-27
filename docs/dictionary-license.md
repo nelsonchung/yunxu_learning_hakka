@@ -17,8 +17,15 @@
 
 [教育部辭典系統簡介第四節](https://hakkadict.moe.edu.tw/directions/)明列文字、音檔同採 CC BY-ND 3.0 TW。依上述條款，可在符合署名、告知及禁止改作等條件下重製、離線保存、播放與隨 App 散布原音。其他語料、API、語音合成與使用者錄音不在這項查核範圍。
 
-[下載頁](https://hakkadict.moe.edu.tw/resource_download/)僅列文字。取得個別原音時，依 ODS 的「對應音檔名稱」及[公開詞目頁](https://hakkadict.moe.edu.tw/search_result?id=394)的 `playAudio` 規則，去除檔名兩端空白，缺少副檔名才加 `.mp3`，接在 `https://hakkadict.moe.edu.tw/static/audio/` 後。例如[海陸腔「多謝」](https://hakkadict.moe.edu.tw/static/audio/hk0000002320-1-2.mp3)。這是網頁播放器目前使用的路徑，未確認有整批下載服務。若路徑改變，重新查核官方頁面。
+[下載頁](https://hakkadict.moe.edu.tw/resource_download/)僅列文字。取得個別原音時，依 ODS 的「對應音檔名稱」及[公開詞目頁](https://hakkadict.moe.edu.tw/search_result?id=394)的 `playAudio` 規則，按空白（含全形空白）拆分同詞多筆檔名，缺少副檔名才加 `.mp3`，接在 `https://hakkadict.moe.edu.tw/static/audio/` 後。例如[海陸腔「多謝」](https://hakkadict.moe.edu.tw/static/audio/hk0000002320-1-2.mp3)。這是網頁播放器目前使用的路徑，未確認有整批下載服務。若路徑改變，重新查核官方頁面。
 
 - [原音索引](../assets/voice/index.json)以 `腔調:序號` 對應詞目、原始檔名與 SHA-256。海陸腔、四縣腔各 50 筆。更新時核對 ODS、來源及雜湊，缺檔或錯配就排除，不跨腔補音。
 - 保留原始 MP3，不裁切、混音或變調，不將使用者跟讀合併到原音。隨發行包附上來源、原有權利聲明與授權網址。公開發行前另查商店條款與技術保護措施。
 - 署名範例：© 中華民國教育部[《臺灣客語辭典》](https://hakkadict.moe.edu.tw/)海陸腔、四縣腔文字與音檔，依[創用 CC 姓名標示─禁止改作 3.0 臺灣](https://creativecommons.org/licenses/by-nd/3.0/tw/)使用。
+
+
+### 分腔下載索引
+
+- [下載索引](../assets/voice/packs.json)依腔調及教育部 MP3 檔名分組，每筆依序為位元組數、SHA-256、所有對應的「序號、詞目」。相同檔名只取一份，播放時核對詞庫原始檔名、腔調、序號及詞目。下載程式不採用檔名中的數字自行推斷腔調。
+- [實測報告](../hakka-poc/reports/voice_packs.json)分開統計取得的原音、支援詞條、需額外下載的數量與容量。缺檔清單僅列有官方檔名但伺服器回應 404 的詞條，原始資料未列檔名者不推測網址。未進行全面人工聽辨。
+- 使用者主動選擇腔調後，App 以 HTTPS 向教育部逐檔取得原音，核對大小及 SHA-256 一致後才保存。檔案如有更新需重新查核並更新索引。兩腔 ZIP 為本機封存，不對外發佈。App 內的資料來源與授權，以及跟讀頁原檔網址，均適用於額外下載的音檔。
