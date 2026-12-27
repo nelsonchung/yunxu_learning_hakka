@@ -259,6 +259,8 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                       ),
                     ),
                     if (_mobile && tab == 0)
+                      VoiceGuide(book, VoicePacks.shared),
+                    if (_mobile && tab == 0)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: OutlinedButton.icon(

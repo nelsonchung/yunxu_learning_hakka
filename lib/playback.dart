@@ -26,21 +26,51 @@ class WordActions extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       if (_mobile)
-        IconButton(
-          tooltip: value(row, 'audio').isEmpty ? '暫無原音' : '播放客語',
-          color: jade,
-          icon: Icon(
-            value(row, 'audio').isEmpty
-                ? Icons.volume_off_outlined
-                : Icons.volume_up_outlined,
-          ),
-          onPressed: value(row, 'audio').isEmpty
-              ? null
-              : () => _player.start(
-                  [(accent: accent, row: row)],
-                  book.options,
-                  single: true,
-                ),
+        FutureBuilder(
+          future: _samples,
+          builder: (context, snapshot) {
+            final packs = VoicePacks.shared;
+            return ListenableBuilder(
+              listenable: packs,
+              builder: (context, _) {
+                final local =
+                    sampleFor(snapshot.data ?? {}, accent, row) != null ||
+                    packs.available(accent, row).isNotEmpty;
+                final download = !local && packs.supports(accent, row);
+                final unavailable =
+                    value(row, 'audio').isEmpty ||
+                    (!local && !download && snapshot.hasData && packs.ready);
+                return IconButton(
+                  tooltip: unavailable
+                      ? '暫無原音'
+                      : download
+                      ? '下載並播放這個詞'
+                      : '播放客語',
+                  color: jade,
+                  icon: Icon(
+                    unavailable
+                        ? Icons.volume_off_outlined
+                        : download
+                        ? Icons.download_outlined
+                        : Icons.volume_up_outlined,
+                  ),
+                  onPressed: unavailable
+                      ? () => ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text('此詞暫無可取得的原音，下載整包也不包含此詞。可搜尋「多謝」試聽。'),
+                            ),
+                          )
+                      : () => _player.start(
+                          [(accent: accent, row: row)],
+                          book.options,
+                          single: true,
+                        ),
+                );
+              },
+            );
+          },
         ),
       Bookmark(book, accent, row),
     ],

@@ -187,6 +187,17 @@ class Learning extends ChangeNotifier {
     notifyListeners();
   });
 
+  bool _guideDismissed = false;
+  bool get guideDismissed => _guideDismissed;
+  Future<void> dismissGuide() => _run(() async {
+    await _database?.insert('preferences', {
+      'name': 'voiceGuideDismissed',
+      'enabled': 1,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    _guideDismissed = true;
+    notifyListeners();
+  });
+
   bool _autoReplay = false;
   bool get autoReplay => _autoReplay;
   Future<void> setAutoReplay(bool enabled) => _run(() async {
@@ -261,6 +272,12 @@ class Learning extends ChangeNotifier {
       final item = QuizMistake.fromMap(data);
       _mistakes[(item.accent, data['seq'] as int, item.kind)] = item;
     }
+    _guideDismissed =
+        (await db.query(
+          'preferences',
+          where: "name = 'voiceGuideDismissed'",
+        )).firstOrNull?['enabled'] ==
+        1;
     _autoReplay =
         (await db.query(
           'preferences',

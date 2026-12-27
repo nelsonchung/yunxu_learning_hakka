@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yunxu_learning_hakka/dictionary.dart';
+import 'package:yunxu_learning_hakka/learning.dart';
+import 'package:yunxu_learning_hakka/main.dart';
 import 'package:yunxu_learning_hakka/voice_pack_page.dart';
 import 'package:yunxu_learning_hakka/voice_packs.dart';
 
@@ -71,6 +73,32 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('首頁引導先選腔再確認，略過不下載且不重複提醒', (tester) async {
+    final book = Learning();
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: VoiceGuide(book, manager))),
+    );
+    expect(find.textContaining('海陸腔 尚需 250.0 MB'), findsOneWidget);
+    expect(find.textContaining('四縣腔 尚需'), findsNothing);
+    await tap(tester, '選擇語音包');
+    expect(manager.calls, isEmpty);
+    await tap(tester, '下載語音包');
+    expect(manager.calls, isEmpty);
+    await tap(tester, '取消');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tap(tester, '先不用');
+    expect(book.guideDismissed, isTrue);
+    expect(manager.calls, isEmpty);
+    expect(find.text('選擇語音包'), findsNothing);
+  });
+  testWidgets('兩腔皆下載完成時不再顯示引導', (tester) async {
+    manager.data[Accent.hailu] = manager.data[Accent.sixian]!;
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: VoiceGuide(Learning(), manager))),
+    );
+    expect(find.text('選擇語音包'), findsNothing);
+  });
   testWidgets('下載前確認流量，暫停後可繼續，已使用空間含部分下載', (tester) async {
     await open(tester);
     expect(find.text('220.0 MB'), findsOneWidget);

@@ -176,6 +176,16 @@ class _DictionaryPageState extends State<DictionaryPage> {
                                 ),
                               ),
                             ),
+                            if (_mobile)
+                              IconButton(
+                                tooltip: '離線語音管理',
+                                color: mint,
+                                icon: const Icon(
+                                  Icons.download_for_offline_outlined,
+                                ),
+                                onPressed: () =>
+                                    openVoicePacks(context, VoicePacks.shared),
+                              ),
                             SettingsButton(widget.learning, color: mint),
                           ],
                         ),

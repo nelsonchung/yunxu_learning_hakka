@@ -83,13 +83,7 @@ class SettingsButton extends StatelessWidget {
                   ),
                   onTap: !_mobile
                       ? null
-                      : () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) =>
-                                VoicePackPage(manager: VoicePacks.shared),
-                          ),
-                        ),
+                      : () => openVoicePacks(context, VoicePacks.shared),
                 ),
                 FutureBuilder(
                   future: _samples,
@@ -144,30 +138,51 @@ class PracticeButton extends StatelessWidget {
           listenable: packs,
           builder: (context, _) {
             final files = packs.available(accent, row);
-            return OutlinedButton.icon(
-              icon: Icon(
-                bundled == null && files.isEmpty
-                    ? Icons.mic_none
-                    : Icons.volume_up_outlined,
-              ),
-              label: Text(bundled == null && files.isEmpty ? '錄音跟讀' : '聽原音與跟讀'),
-              onPressed: () {
-                _pausePlayback();
-                showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  showDragHandle: true,
-                  builder: (_) => VoicePractice(
-                    title: '${accent.label} · ${row['word']}',
-                    pronunciation: value(row, 'pronunciation'),
-                    file: bundled,
-                    downloaded: files,
-                    accent: accent,
-                    autoReplay: book.autoReplay,
+            final missing = bundled == null && files.isEmpty;
+            final canFetch = missing && packs.supports(accent, row);
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (canFetch)
+                  TextButton.icon(
+                    icon: const Icon(Icons.download),
+                    label: const Text('下載並播放這個詞'),
+                    onPressed: () => _player.start(
+                      [(accent: accent, row: row)],
+                      book.options,
+                      single: true,
+                    ),
                   ),
-                );
-              },
+                if (missing && !canFetch && packs.ready && snapshot.hasData)
+                  const Text('此詞暫無可取得的原音，仍可錄音練習。'),
+                OutlinedButton.icon(
+                  icon: Icon(
+                    bundled == null && files.isEmpty
+                        ? Icons.mic_none
+                        : Icons.volume_up_outlined,
+                  ),
+                  label: Text(
+                    bundled == null && files.isEmpty ? '錄音跟讀' : '聽原音與跟讀',
+                  ),
+                  onPressed: () {
+                    _pausePlayback();
+                    showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      showDragHandle: true,
+                      builder: (_) => VoicePractice(
+                        title: '${accent.label} · ${row['word']}',
+                        pronunciation: value(row, 'pronunciation'),
+                        file: bundled,
+                        downloaded: files,
+                        accent: accent,
+                        autoReplay: book.autoReplay,
+                      ),
+                    );
+                  },
+                ),
+              ],
             );
           },
         );
@@ -380,4 +395,110 @@ class _VoicePracticeState extends State<VoicePractice>
       ),
     );
   }
+}
+
+Future<void> openVoicePacks(BuildContext context, VoicePackManager manager) =>
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(builder: (_) => VoicePackPage(manager: manager)),
+    );
+
+class VoiceGuide extends StatelessWidget {
+  const VoiceGuide(this.book, this.manager, {super.key});
+  final Learning book;
+  final VoicePackManager manager;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([book, manager]),
+    builder: (context, _) {
+      if (book.guideDismissed || !manager.ready) return const SizedBox.shrink();
+      final pending = Accent.values
+          .where((a) => !manager.status(a).installed)
+          .toList();
+      if (pending.isEmpty) return const SizedBox.shrink();
+      final active = pending.any((a) => manager.status(a).busy);
+      return Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        color: const Color(0xffe3f3e9),
+        elevation: 0,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                active ? '正在下載離線語音' : '要先下載離線語音嗎？',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text('已內建 100 份原音。也可以先不下載，點詞目旁的下載圖示逐詞取得。沒有原音的詞會顯示靜音圖示。'),
+              const SizedBox(height: 6),
+              Text(
+                pending
+                    .map((a) {
+                      final s = manager.status(a);
+                      return '${a.label} 尚需 ${((s.total - s.used) / 1000000).toStringAsFixed(1)} MB';
+                    })
+                    .join('　'),
+              ),
+              Wrap(
+                spacing: 6,
+                children: [
+                  FilledButton(
+                    onPressed: () => openVoicePacks(context, manager),
+                    child: Text(active ? '查看進度' : '選擇語音包'),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      try {
+                        final a = book.options.accent;
+                        final row = (await _dictionary.search(
+                          a,
+                          '多謝',
+                          0,
+                        )).first;
+                        if (context.mounted) {
+                          _player.start(
+                            [(accent: a, row: row)],
+                            book.options,
+                            single: true,
+                          );
+                        }
+                      } catch (_) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('無法載入試聽詞目')),
+                          );
+                        }
+                      }
+                    },
+                    child: const Text('試聽「多謝」'),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      try {
+                        await book.dismissGuide();
+                        messenger.showSnackBar(
+                          const SnackBar(content: Text('隨時可從「設定 → 離線語音管理」下載。')),
+                        );
+                      } catch (_) {
+                        messenger.showSnackBar(
+                          const SnackBar(content: Text('未能儲存偏好，請重試。')),
+                        );
+                      }
+                    },
+                    child: Text(active ? '隱藏提醒' : '先不用'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }
