@@ -168,4 +168,75 @@ void main() {
     expect(packs.available(a, row), ['second.mp3']);
     expect(packs.status(a).used, 3);
   });
+
+  test('單詞按需下載共用請求，離線重開後可播放，整包續傳不重抓', () async {
+    expect(packs.supports(a, row), isTrue);
+    expect(packs.supports(b, row), isFalse);
+    expect(await packs.ensureWord(b, row), isNull);
+    expect(await packs.ensureWord(a, {...row, 'seq': 88}), isNull);
+    expect(calls, isEmpty);
+    final paths = await Future.wait([
+      packs.ensureWord(a, row),
+      packs.ensureWord(a, row),
+    ]);
+    expect(paths[0], isNotNull);
+    expect(paths[1], paths[0]);
+    expect(calls, ['first.mp3']);
+    expect(packs.status(a).used, 3);
+    packs = create();
+    expect(await packs.ensureWord(a, row), paths[0]);
+    expect(calls, ['first.mp3']);
+    await packs.download(a);
+    expect(calls, ['first.mp3', 'second.mp3']);
+  });
+
+  test('快取損壞會重新取得，不可用的音檔不會寫入', () async {
+    final path = await packs.ensureWord(a, row);
+    await File(path!).writeAsString('bad');
+    contents['first.mp3'] = 'bad';
+    errors['second.mp3'] = 404;
+    await expectLater(packs.ensureWord(a, row), throwsA(isA<HttpException>()));
+    expect(packs.status(a).used, 0);
+    expect(Directory('${root.path}/hailu').listSync(), isEmpty);
+    contents.clear();
+    expect(await packs.ensureWord(a, row), path);
+  });
+
+  test('單詞與整包同時請求只取一次', () async {
+    final waiting = Completer<void>();
+    final release = Completer<void>();
+    onRequest = (name) async {
+      if (name == 'first.mp3') {
+        waiting.complete();
+        await release.future;
+      }
+    };
+    final batch = packs.download(a);
+    await waiting.future;
+    final single = packs.ensureWord(a, row);
+    release.complete();
+    await batch;
+    expect(await single, isNotNull);
+    expect(calls, ['first.mp3', 'second.mp3']);
+    expect(packs.status(a).used, 6);
+  });
+
+  test('刪除中斷單詞下載，不會重建已移除的檔案', () async {
+    final waiting = Completer<void>();
+    final release = Completer<void>();
+    onRequest = (name) async {
+      waiting.complete();
+      await release.future;
+    };
+    final single = expectLater(
+      packs.ensureWord(a, row),
+      throwsA(isA<Exception>()),
+    );
+    await waiting.future;
+    final deletion = packs.remove(a);
+    release.complete();
+    await Future.wait([single, deletion]);
+    expect(packs.status(a).used, 0);
+    expect(await Directory('${root.path}/hailu').exists(), isFalse);
+  });
 }

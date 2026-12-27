@@ -17,6 +17,7 @@ class _QuizHubState extends State<QuizHub> {
 
   Future<void> start(QuizKind kind, {bool review = false}) async {
     if (loading) return;
+    _pausePlayback();
     setState(() {
       loading = true;
       error = null;

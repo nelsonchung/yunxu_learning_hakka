@@ -82,6 +82,7 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) refresh();
     if (_mobile && state == AppLifecycleState.paused) {
+      _player.pause();
       for (final accent in Accent.values) {
         VoicePacks.shared.pause(accent);
       }
@@ -104,6 +105,7 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
   }
 
   void practice(List<StudyCard> cards) {
+    _pausePlayback();
     Navigator.push(
       context,
       MaterialPageRoute<void>(builder: (_) => Deck(book, List.of(cards))),
@@ -138,20 +140,29 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
             if (searched) DictionaryPage(lookup: widget.lookup, learning: book),
           ],
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: tab,
-          onDestinationSelected: select,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.today_outlined),
-              label: '今日複習',
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const MiniPlayer(),
+            NavigationBar(
+              selectedIndex: tab,
+              onDestinationSelected: select,
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.today_outlined),
+                  label: '今日複習',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.list_alt),
+                  label: '單字列表',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.travel_explore),
+                  label: '字庫搜尋',
+                ),
+                NavigationDestination(icon: Icon(Icons.history), label: '紀錄'),
+              ],
             ),
-            NavigationDestination(icon: Icon(Icons.list_alt), label: '單字列表'),
-            NavigationDestination(
-              icon: Icon(Icons.travel_explore),
-              label: '字庫搜尋',
-            ),
-            NavigationDestination(icon: Icon(Icons.history), label: '紀錄'),
           ],
         ),
       );
@@ -191,6 +202,12 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                         ),
                       ),
                     ),
+                    if (_mobile)
+                      IconButton(
+                        tooltip: "連續播放",
+                        icon: const Icon(Icons.queue_music),
+                        onPressed: () => _chooseQueue(context, book),
+                      ),
                     SettingsButton(book),
                   ],
                 );
@@ -241,6 +258,15 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                         ],
                       ),
                     ),
+                    if (_mobile && tab == 0)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _chooseQueue(context, book),
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: const Text("連續播放"),
+                        ),
+                      ),
                     if (tab == 0 || records)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 12),
@@ -324,7 +350,7 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                       ),
                     ),
                   ),
-                  trailing: Bookmark(book, c.accent, c.row),
+                  trailing: WordActions(book, c.accent, c.row),
                 ),
               );
             },

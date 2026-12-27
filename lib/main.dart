@@ -8,12 +8,14 @@ import 'package:material_ui/material_ui.dart';
 import 'dictionary.dart';
 import 'learning.dart';
 import 'quiz.dart';
+import 'player.dart';
 import 'voice_packs.dart';
 import 'voice_pack_page.dart';
 
 part 'study.dart';
 part 'quiz_page.dart';
 part 'voice.dart';
+part 'playback.dart';
 
 const ink = Color(0xff253e43);
 const jade = Color(0xff266752);
@@ -282,7 +284,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
                             ),
                           ],
                         ),
-                        trailing: Bookmark(widget.learning, accent, row),
+                        trailing: WordActions(widget.learning, accent, row),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute<void>(
@@ -332,9 +334,10 @@ class Detail extends StatelessWidget {
   final Accent accent;
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: const MiniPlayer(),
     appBar: AppBar(
       title: Text(accent.label),
-      actions: [Bookmark(learning, accent, row)],
+      actions: [WordActions(learning, accent, row)],
     ),
     body: SafeArea(
       child: Center(

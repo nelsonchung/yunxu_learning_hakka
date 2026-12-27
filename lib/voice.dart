@@ -63,6 +63,12 @@ class SettingsButton extends StatelessWidget {
                           },
                   ),
                 ),
+                if (_mobile)
+                  ListTile(
+                    leading: const Icon(Icons.tune),
+                    title: const Text('播放設定'),
+                    onTap: () => _settings(context, book),
+                  ),
                 const ListTile(
                   title: Text('錄音隱私'),
                   subtitle: Text(
@@ -145,20 +151,23 @@ class PracticeButton extends StatelessWidget {
                     : Icons.volume_up_outlined,
               ),
               label: Text(bundled == null && files.isEmpty ? '錄音跟讀' : '聽原音與跟讀'),
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                isScrollControlled: true,
-                useSafeArea: true,
-                showDragHandle: true,
-                builder: (_) => VoicePractice(
-                  title: '${accent.label} · ${row['word']}',
-                  pronunciation: value(row, 'pronunciation'),
-                  file: bundled,
-                  downloaded: files,
-                  accent: accent,
-                  autoReplay: book.autoReplay,
-                ),
-              ),
+              onPressed: () {
+                _pausePlayback();
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  useSafeArea: true,
+                  showDragHandle: true,
+                  builder: (_) => VoicePractice(
+                    title: '${accent.label} · ${row['word']}',
+                    pronunciation: value(row, 'pronunciation'),
+                    file: bundled,
+                    downloaded: files,
+                    accent: accent,
+                    autoReplay: book.autoReplay,
+                  ),
+                );
+              },
             );
           },
         );

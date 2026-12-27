@@ -65,9 +65,12 @@ class _Pack {
   late final total = tracks.values.fold<int>(0, (n, t) => n + t.bytes);
   final saved = <String>{};
   int used = 0;
+  int cancellation = 0;
   bool busy = false, paused = false, deleting = false;
   String? error;
   HttpClient? client;
+  final transfers = <String, Future<bool>>{};
+  final singles = <HttpClient>{};
   File file(_Track track) => File('${directory.path}/${track.diskName}');
 
   void accept(_Track track) {
@@ -165,18 +168,86 @@ class VoicePacks extends ChangeNotifier implements VoicePackManager {
     );
   }
 
-  List<String> available(Accent accent, Entry row) {
-    if (!ready) return const [];
+  Iterable<_Track> _matches(Accent accent, Entry row) sync* {
+    if (!ready || row['word'] == null) return;
     final p = _packs[accent]!;
-    if (p.deleting) return const [];
     final names = (row['audio'] as String? ?? '').trim().split(RegExp(r'\s+'));
-    return [for (final raw in names) raw.endsWith('.mp3') ? raw : '$raw.mp3']
-        .where(
-          (name) =>
-              p.saved.contains(name) &&
-              p.tracks[name]!.words[row['seq']] == row['word'],
-        )
-        .toList();
+    for (final raw in names) {
+      final track = p.tracks[raw.endsWith('.mp3') ? raw : '$raw.mp3'];
+      if (track != null && track.words[row['seq']] == row['word']) {
+        yield track;
+      }
+    }
+  }
+
+  bool supports(Accent accent, Entry row) => _matches(accent, row).isNotEmpty;
+
+  List<String> available(Accent accent, Entry row) {
+    final p = _packs[accent];
+    if (p == null || p.deleting) return const [];
+    return [
+      for (final t in _matches(accent, row))
+        if (p.saved.contains(t.name)) t.name,
+    ];
+  }
+
+  /// A single tap prefers any already cached reading over a network request.
+  Future<String?> ensureWord(Accent accent, Entry row) async {
+    if (!ready) await load();
+    if (!ready) throw StateError('無法讀取原音清單');
+    final p = _packs[accent]!;
+    final token = p.cancellation;
+    final candidates = _matches(accent, row).toList();
+    if (candidates.isEmpty) return null;
+    for (final name in available(accent, row)) {
+      try {
+        return await playbackPath(accent, name);
+      } on FormatException {
+        // playbackPath removed the damaged recording. Fetch a clean copy.
+      }
+    }
+    if (p.cancellation != token ||
+        p.deleting ||
+        (p.paused && (p.busy || p.singles.isNotEmpty))) {
+      throw StateError('下載已停止');
+    }
+    p.paused = false;
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 15);
+    p.singles.add(client);
+    try {
+      await p.directory.create(recursive: true);
+      for (final t in candidates) {
+        if (p.cancellation != token || p.paused || p.deleting) break;
+        if (await _transfer(client, p, t) &&
+            !p.deleting &&
+            p.cancellation == token) {
+          if (p.saved.length == p.tracks.length) p.error = null;
+          notifyListeners();
+          return p.file(t).absolute.path;
+        }
+      }
+      throw const HttpException('原音暫時無法取得');
+    } finally {
+      client.close(force: true);
+      p.singles.remove(client);
+    }
+  }
+
+  // A pack download and individual taps share the same atomic .part write.
+  Future<bool> _transfer(HttpClient client, _Pack p, _Track t) {
+    if (p.saved.contains(t.name)) return Future.value(true);
+    return p.transfers.putIfAbsent(
+      t.name,
+      () => _fetchWithRetry(client, p, t)
+          .then((ok) {
+            if (ok) p.accept(t);
+            return ok;
+          })
+          .whenComplete(() {
+            p.transfers.remove(t.name);
+          }),
+    );
   }
 
   Future<String> playbackPath(Accent accent, String name) async {
@@ -191,25 +262,33 @@ class VoicePacks extends ChangeNotifier implements VoicePackManager {
       notifyListeners();
       throw const FormatException('Invalid local recording');
     }
-    return file.path;
+    return file.absolute.path;
   }
 
   @override
   void pause(Accent accent) {
     final p = _packs[accent];
-    if (p == null || !p.busy || p.deleting) return;
+    if (p == null || p.deleting) return;
+    p.cancellation++;
     p.paused = true;
     p.client?.close(force: true);
+    for (final client in p.singles) {
+      client.close(force: true);
+    }
   }
 
   @override
   Future<void> remove(Accent accent) async {
     final p = _packs[accent]!;
     if (p.busy) return;
+    pause(accent);
     p.busy = p.deleting = true;
     p.error = null;
     notifyListeners();
     try {
+      await Future.wait(
+        p.transfers.values.map((f) => f.catchError((Object _) => false)),
+      );
       if (await p.directory.exists()) await p.directory.delete(recursive: true);
       p.saved.clear();
       p.used = 0;
@@ -230,7 +309,11 @@ class VoicePacks extends ChangeNotifier implements VoicePackManager {
   @override
   Future<void> download(Accent accent) async {
     final p = _packs[accent]!;
-    if (p.busy || p.saved.length == p.tracks.length) return;
+    if (p.busy ||
+        (p.paused && p.singles.isNotEmpty) ||
+        p.saved.length == p.tracks.length) {
+      return;
+    }
     p.busy = true;
     p.paused = false;
     p.error = null;
@@ -245,9 +328,7 @@ class VoicePacks extends ChangeNotifier implements VoicePackManager {
       for (final t in p.tracks.values) {
         if (p.paused) break;
         if (p.saved.contains(t.name)) continue;
-        if (await _fetchWithRetry(client, p, t)) {
-          p.accept(t);
-        } else if (!p.paused) {
+        if (!await _transfer(client, p, t) && !p.paused) {
           skipped++;
         }
         if (update.elapsedMilliseconds > 300) {
@@ -311,7 +392,7 @@ class VoicePacks extends ChangeNotifier implements VoicePackManager {
     final part = File('${file.path}.part');
     try {
       await part.writeAsBytes(bytes.takeBytes());
-      if (p.paused || await sha(part) != t.hash) return false;
+      if (await sha(part) != t.hash || p.paused) return false;
       await part.rename(file.path);
       return true;
     } finally {

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:yunxu_learning_hakka/dictionary.dart';
 import 'package:yunxu_learning_hakka/learning.dart';
+import 'package:yunxu_learning_hakka/player.dart';
 
 // Run only as a standalone native Flutter target. All writes use a fresh folder.
 Future<void> main() async {
@@ -15,6 +16,9 @@ Future<void> main() async {
     final dictionary = Dictionary();
     final book = Learning.persistent();
     await book.load();
+    await book.setOptions(
+      const PlayOptions(accent: Accent.sixian, repeats: 3, mandarinFirst: true),
+    );
     for (final accent in Accent.values) {
       final row = (await dictionary.search(accent, '胞衣', 0)).first;
       if (row['word'] != '胞衣') throw StateError('詞庫查詢失敗');
@@ -29,6 +33,11 @@ Future<void> main() async {
     await (await openDatabase('learning.db')).close();
     final restored = Learning.persistent();
     await restored.load();
+    if (restored.options.accent != Accent.sixian ||
+        restored.options.repeats != 3 ||
+        !restored.options.mandarinFirst) {
+      throw StateError('播放設定不一致');
+    }
     if (restored.attempts != 4 ||
         restored.correct != 1 ||
         restored.mistakes.single.kind != QuizKind.spelling ||

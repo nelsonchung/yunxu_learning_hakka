@@ -21,11 +21,13 @@ import UIKit
   }
 }
 
-private final class VoicePractice: NSObject, AVAudioPlayerDelegate {
+private final class VoicePractice: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelegate {
   private let session = AVAudioSession.sharedInstance()
   private let file = FileManager.default.temporaryDirectory.appendingPathComponent("practice.m4a")
   private var recorder: AVAudioRecorder?
   private var player: AVAudioPlayer?
+  private var speech: AVSpeechSynthesizer?
+  private let unavailable = FlutterError(code: "unavailable", message: "無法播放本機華語語音", details: nil)
   private var playbackResult: FlutterResult?
   private var pendingStart: UUID?
   private var observers: [NSObjectProtocol] = []
@@ -106,6 +108,11 @@ private final class VoicePractice: NSObject, AVAudioPlayerDelegate {
       result(nil)
     case "replay":
       play(file, result)
+    case "speak":
+      guard let text = call.arguments as? String,
+            !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      else { return result(unavailable) }
+      speak(text, result)
     case "sample":
       guard let path = call.arguments as? String, path.hasPrefix("/") else { return result(failure) }
       play(URL(fileURLWithPath: path), result)
@@ -160,6 +167,43 @@ private final class VoicePractice: NSObject, AVAudioPlayerDelegate {
     }
   }
 
+  private func speak(_ text: String, _ result: @escaping FlutterResult) {
+    guard recorder == nil, pendingStart == nil else { return result(unavailable) }
+    finishPlayback()
+    let voices = AVSpeechSynthesisVoice.speechVoices()
+    guard let voice = voices.first(where: { $0.language == "zh-TW" })
+      ?? voices.first(where: { $0.language == "zh-CN" })
+    else { return result(unavailable) }
+    do {
+      try session.setCategory(.playback)
+      try session.setActive(true)
+    } catch {
+      deactivate()
+      return result(unavailable)
+    }
+    let utterance = AVSpeechUtterance(string: text)
+    utterance.voice = voice
+    let synth = AVSpeechSynthesizer()
+    synth.delegate = self
+    speech = synth
+    playbackResult = result
+    synth.speak(utterance)
+    // A missing or interrupted system voice can leave the queue waiting forever.
+    DispatchQueue.main.asyncAfter(deadline: .now() + max(12, Double(text.count))) {
+      [weak self, weak synth] in
+      guard let self, let synth, self.speech === synth else { return }
+      self.finishPlayback(self.unavailable)
+    }
+  }
+
+  func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+    if speech === synthesizer { finishPlayback() }
+  }
+
+  func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+    if speech === synthesizer { finishPlayback(unavailable) }
+  }
+
   private func play(_ url: URL, _ result: @escaping FlutterResult) {
     guard recorder == nil, pendingStart == nil else { return result(failure) }
     finishPlayback()
@@ -190,10 +234,13 @@ private final class VoicePractice: NSObject, AVAudioPlayerDelegate {
   }
 
   private func finishPlayback(_ error: FlutterError? = nil) {
-    guard let player else { return }
-    player.delegate = nil
-    player.stop()
-    self.player = nil
+    guard playbackResult != nil else { return }
+    player?.delegate = nil
+    player?.stop()
+    player = nil
+    speech?.delegate = nil
+    speech?.stopSpeaking(at: .immediate)
+    speech = nil
     deactivate()
     let reply = playbackResult
     playbackResult = nil

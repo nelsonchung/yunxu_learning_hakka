@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'dictionary.dart';
+import 'player.dart';
 
 enum Rating {
   forgot('忘記'),
@@ -175,6 +176,17 @@ class Learning extends ChangeNotifier {
   final DateTime Function() _now;
   final bool _persistent;
   Database? _db;
+  PlayOptions _options = const PlayOptions();
+  PlayOptions get options => _options;
+  Future<void> setOptions(PlayOptions options) => _run(() async {
+    await _database?.insert('player_settings', {
+      'id': 1,
+      'options': jsonEncode(options.toMap()),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    _options = options;
+    notifyListeners();
+  });
+
   bool _autoReplay = false;
   bool get autoReplay => _autoReplay;
   Future<void> setAutoReplay(bool enabled) => _run(() async {
@@ -226,6 +238,18 @@ class Learning extends ChangeNotifier {
       accent TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL,
       snapshot TEXT NOT NULL, misses INTEGER NOT NULL, last_attempt INTEGER NOT NULL,
       PRIMARY KEY (accent,seq,kind))''');
+    await db.execute(
+      'CREATE TABLE IF NOT EXISTS player_settings(id INTEGER PRIMARY KEY, options TEXT NOT NULL)',
+    );
+    final savedOptions = (await db.query(
+      'player_settings',
+      where: 'id=1',
+    )).firstOrNull;
+    if (savedOptions != null) {
+      _options = PlayOptions.fromMap(
+        jsonDecode(savedOptions['options'] as String),
+      );
+    }
     final totals = (await db.query('quiz_totals', where: 'id = 1')).firstOrNull;
     _attempts = totals?['attempts'] as int? ?? 0;
     _correct = totals?['correct'] as int? ?? 0;
