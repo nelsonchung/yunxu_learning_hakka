@@ -21,9 +21,21 @@ Future<void> main() async {
       await book.toggle(accent, row);
     }
     await book.rate(book.cards.first, Rating.good);
+    final row = book.cards.firstWhere((c) => c.accent == Accent.hailu).row;
+    await book.answer(Accent.hailu, row, QuizKind.listening, false);
+    await book.answer(Accent.hailu, row, QuizKind.spelling, false);
+    await book.answer(Accent.hailu, row, QuizKind.listening, true);
+    await book.answer(Accent.hailu, row, QuizKind.spelling, false);
     await (await openDatabase('learning.db')).close();
     final restored = Learning.persistent();
     await restored.load();
+    if (restored.attempts != 4 ||
+        restored.correct != 1 ||
+        restored.mistakes.single.kind != QuizKind.spelling ||
+        restored.mistakes.single.misses != 2 ||
+        restored.mistakes.single.row['word'] != '胞衣') {
+      throw StateError('測驗成績或錯題不一致');
+    }
     if (restored.cards.length != 2 ||
         restored.cards.first.stage != 1 ||
         restored.cards.last.stage != 0 ||

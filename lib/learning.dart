@@ -94,7 +94,80 @@ class ReviewEvent {
   );
 }
 
+enum QuizKind {
+  listening('聽力測驗'),
+  spelling('拼音練習');
+
+  const QuizKind(this.label);
+  final String label;
+}
+
+class QuizMistake {
+  final Accent accent;
+  final Entry row;
+  final QuizKind kind;
+  final int misses;
+
+  QuizMistake(this.accent, Entry entry, this.kind, this.misses)
+    : row = Map.unmodifiable(entry);
+
+  Entry toMap() => {
+    'accent': accent.name,
+    'seq': row['seq'],
+    'kind': kind.name,
+    'snapshot': jsonEncode(row),
+    'misses': misses,
+  };
+
+  factory QuizMistake.fromMap(Entry data) => QuizMistake(
+    Accent.values.byName(data['accent'] as String),
+    jsonDecode(data['snapshot'] as String) as Entry,
+    QuizKind.values.byName(data['kind'] as String),
+    data['misses'] as int,
+  );
+}
+
 class Learning extends ChangeNotifier {
+  final _mistakes = <(Accent, int, QuizKind), QuizMistake>{};
+  int _attempts = 0, _correct = 0;
+  int get attempts => _attempts;
+  int get correct => _correct;
+  List<QuizMistake> get mistakes =>
+      _mistakes.values.toList().reversed.toList(growable: false);
+
+  Future<void> answer(Accent accent, Entry row, QuizKind kind, bool right) =>
+      _run(() async {
+        final key = (accent, row['seq'] as int, kind);
+        final mistake = right
+            ? null
+            : QuizMistake(accent, row, kind, (_mistakes[key]?.misses ?? 0) + 1);
+        final nextCorrect = _correct + (right ? 1 : 0);
+        await _database?.transaction((txn) async {
+          await txn.insert('quiz_totals', {
+            'id': 1,
+            'attempts': _attempts + 1,
+            'correct': nextCorrect,
+          }, conflictAlgorithm: ConflictAlgorithm.replace);
+          if (mistake == null) {
+            await txn.delete(
+              'quiz_mistakes',
+              where: 'accent = ? AND seq = ? AND kind = ?',
+              whereArgs: [accent.name, key.$2, kind.name],
+            );
+          } else {
+            await txn.insert('quiz_mistakes', {
+              ...mistake.toMap(),
+              'last_attempt': _attempts + 1,
+            }, conflictAlgorithm: ConflictAlgorithm.replace);
+          }
+        });
+        _attempts++;
+        _correct = nextCorrect;
+        _mistakes.remove(key);
+        if (mistake != null) _mistakes[key] = mistake;
+        notifyListeners();
+      });
+
   Learning({DateTime Function()? now})
     : _now = now ?? DateTime.now,
       _persistent = false;
@@ -145,6 +218,25 @@ class Learning extends ChangeNotifier {
     await db.execute(
       'CREATE TABLE IF NOT EXISTS preferences (name TEXT PRIMARY KEY, enabled INTEGER NOT NULL)',
     );
+    await db.execute(
+      '''CREATE TABLE IF NOT EXISTS quiz_totals (
+      id INTEGER PRIMARY KEY, attempts INTEGER NOT NULL, correct INTEGER NOT NULL)''',
+    );
+    await db.execute('''CREATE TABLE IF NOT EXISTS quiz_mistakes (
+      accent TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL,
+      snapshot TEXT NOT NULL, misses INTEGER NOT NULL, last_attempt INTEGER NOT NULL,
+      PRIMARY KEY (accent,seq,kind))''');
+    final totals = (await db.query('quiz_totals', where: 'id = 1')).firstOrNull;
+    _attempts = totals?['attempts'] as int? ?? 0;
+    _correct = totals?['correct'] as int? ?? 0;
+    _mistakes.clear();
+    for (final data in await db.query(
+      'quiz_mistakes',
+      orderBy: 'last_attempt',
+    )) {
+      final item = QuizMistake.fromMap(data);
+      _mistakes[(item.accent, data['seq'] as int, item.kind)] = item;
+    }
     _autoReplay =
         (await db.query(
           'preferences',

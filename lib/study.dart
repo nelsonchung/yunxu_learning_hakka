@@ -241,6 +241,31 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                         ],
                       ),
                     ),
+                    if (tab == 0 || records)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Card(
+                          color: Colors.white,
+                          elevation: 0,
+                          child: ListTile(
+                            leading: const Icon(Icons.headphones, color: jade),
+                            title: const Text('聽力測驗與拼音練習'),
+                            subtitle: Text(
+                              '答對 ${book.correct} / ${book.attempts} 題　·　錯題 ${book.mistakes.length} 題',
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => QuizHub(
+                                  book: book,
+                                  pool: _dictionary.quizPool,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     if (count == 0) ...[
                       Text(
                         records

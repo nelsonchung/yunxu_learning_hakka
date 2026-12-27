@@ -7,18 +7,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dictionary.dart';
 import 'learning.dart';
+import 'quiz.dart';
 import 'voice_packs.dart';
 import 'voice_pack_page.dart';
 
 part 'study.dart';
+part 'quiz_page.dart';
 part 'voice.dart';
 
 const ink = Color(0xff253e43);
 const jade = Color(0xff266752);
 const mint = Color(0xffb4dfc7);
 
+final _dictionary = Dictionary();
+
 void main() => runApp(
-  HakkaApp(lookup: Dictionary().search, learning: Learning.persistent()),
+  HakkaApp(lookup: _dictionary.search, learning: Learning.persistent()),
 );
 
 class HakkaApp extends StatelessWidget {

@@ -40,14 +40,28 @@ class Dictionary {
     return openDatabase(path, readOnly: true);
   }
 
-  Future<List<Entry>> search(Accent accent, String query, int offset) async {
-    final Database db;
+  Future<Database> _database() async {
     try {
-      db = await (_opening ??= _open());
+      return await (_opening ??= _open());
     } catch (_) {
       _opening = null;
       rethrow;
     }
+  }
+
+  Future<List<Entry>> quizPool(Accent accent) async {
+    final db = await _database();
+    return db.query(
+      'entries',
+      columns: const ['seq', 'word', 'definition', 'pronunciation', 'audio'],
+      where: 'accent = ?',
+      whereArgs: [accent.name],
+      orderBy: 'seq',
+    );
+  }
+
+  Future<List<Entry>> search(Accent accent, String query, int offset) async {
+    final db = await _database();
     final q = query.trim().toLowerCase();
     if (q.isEmpty) {
       return db.query(

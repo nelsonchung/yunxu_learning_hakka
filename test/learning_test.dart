@@ -69,4 +69,38 @@ void main() {
     expect(event.word, '胞衣');
     expect(event.rating, Rating.good);
   });
+
+  test('錯題依腔調、序號及題型分開，重複錯誤移至最前，答對只解除該題', () async {
+    final original = learning.cards.single;
+    await Future.wait([
+      learning.answer(Accent.hailu, row, QuizKind.spelling, false),
+      learning.answer(Accent.hailu, row, QuizKind.listening, false),
+      learning.answer(Accent.sixian, row, QuizKind.spelling, false),
+      learning.answer(Accent.hailu, row, QuizKind.spelling, false),
+    ]);
+    expect(learning.mistakes, hasLength(3));
+    final first = QuizMistake.fromMap(learning.mistakes.first.toMap());
+    expect(first.row, row);
+    expect(first.misses, 2);
+    expect(first.kind, QuizKind.spelling);
+    expect(first.accent, Accent.hailu);
+    await learning.answer(first.accent, first.row, first.kind, true);
+    expect(learning.mistakes, hasLength(2));
+    expect(learning.mistakes.first.accent, Accent.sixian);
+    expect(learning.mistakes.last.kind, QuizKind.listening);
+    expect(learning.attempts, 5);
+    expect(learning.correct, 1);
+    expect(learning.history, isEmpty);
+    expect(learning.cards.single, same(original));
+  });
+
+  test('未載入資料庫時寫入失敗，不留下部分成績', () async {
+    final book = Learning.persistent();
+    await expectLater(
+      book.answer(Accent.hailu, row, QuizKind.listening, false),
+      throwsStateError,
+    );
+    expect(book.attempts, 0);
+    expect(book.mistakes, isEmpty);
+  });
 }

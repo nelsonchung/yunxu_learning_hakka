@@ -14,6 +14,15 @@ String? sampleFor(Map<String, Entry> samples, Accent accent, Entry row) {
   return item['file'] == file ? file : null;
 }
 
+Future<String> _samplePath(String name) async {
+  final data = await rootBundle.load('assets/voice/$name');
+  final file = File('${Directory.systemTemp.path}/$name');
+  await file.writeAsBytes(
+    data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+  );
+  return file.path;
+}
+
 class SettingsButton extends StatelessWidget {
   const SettingsButton(this.book, {super.key, this.color});
   final Learning book;
@@ -231,13 +240,8 @@ class _VoicePracticeState extends State<VoicePractice>
         path = await VoicePacks.shared.playbackPath(widget.accent!, downloaded);
         if (epoch != token) return;
       } else if (method == 'sample') {
-        final data = await rootBundle.load('assets/voice/${widget.file}');
-        final file = File('${Directory.systemTemp.path}/${widget.file}');
-        await file.writeAsBytes(
-          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-        );
+        path = await _samplePath(widget.file!);
         if (epoch != token) return;
-        path = file.path;
       }
       await channel.invokeMethod<void>(method, path);
       if (epoch != token) return;
