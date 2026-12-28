@@ -13,6 +13,7 @@ import 'voice_packs.dart';
 import 'voice_pack_page.dart';
 
 part 'study.dart';
+part 'scenes.dart';
 part 'quiz_page.dart';
 part 'voice.dart';
 part 'playback.dart';

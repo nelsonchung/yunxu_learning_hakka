@@ -128,7 +128,45 @@ class QuizMistake {
   );
 }
 
+enum ReplyRating {
+  again('說不出來', 0),
+  hint('需要提示', 1),
+  slow('想一下會說', 3),
+  natural('自然說出來', 7),
+  used('生活中用過', 14);
+
+  const ReplyRating(this.label, this.days);
+  final String label;
+  final int days;
+}
+
+class ReplyProgress {
+  final ReplyRating rating;
+  final DateTime due;
+  final int count;
+  final DateTime Function() _now;
+
+  const ReplyProgress._(this.rating, this.due, this.count, this._now);
+  bool get isDue => !due.isAfter(_day(_now()));
+}
+
 class Learning extends ChangeNotifier {
+  final _replies = <String, ReplyProgress>{};
+  Map<String, ReplyProgress> get replies => Map.unmodifiable(_replies);
+
+  Future<void> reply(String id, ReplyRating rating) => _run(() async {
+    final due = _day(_now(), rating.days);
+    final count = (_replies[id]?.count ?? 0) + 1;
+    await _database?.insert('scene_replies', {
+      'prompt_id': id,
+      'rating': rating.name,
+      'due': due.toIso8601String(),
+      'count': count,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    _replies[id] = ReplyProgress._(rating, due, count, _now);
+    notifyListeners();
+  });
+
   final _mistakes = <(Accent, int, QuizKind), QuizMistake>{};
   int _attempts = 0, _correct = 0;
   int get attempts => _attempts;
@@ -252,6 +290,18 @@ class Learning extends ChangeNotifier {
     await db.execute(
       'CREATE TABLE IF NOT EXISTS player_settings(id INTEGER PRIMARY KEY, options TEXT NOT NULL)',
     );
+    await db.execute('''CREATE TABLE IF NOT EXISTS scene_replies (
+      prompt_id TEXT PRIMARY KEY, rating TEXT NOT NULL,
+      due TEXT NOT NULL, count INTEGER NOT NULL)''');
+    _replies.clear();
+    for (final data in await db.query('scene_replies')) {
+      _replies[data['prompt_id'] as String] = ReplyProgress._(
+        ReplyRating.values.byName(data['rating'] as String),
+        DateTime.parse(data['due'] as String),
+        data['count'] as int,
+        _now,
+      );
+    }
     final savedOptions = (await db.query(
       'player_settings',
       where: 'id=1',

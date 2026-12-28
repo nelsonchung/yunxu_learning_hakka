@@ -216,6 +216,7 @@ class _StudyHomeState extends State<StudyHome> with WidgetsBindingObserver {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (tab == 0 && _mobile) SceneEntry(book),
                     Container(
                       margin: const EdgeInsets.symmetric(vertical: 16),
                       padding: const EdgeInsets.all(22),

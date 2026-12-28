@@ -103,4 +103,37 @@ void main() {
     expect(book.attempts, 0);
     expect(book.mistakes, isEmpty);
   });
+
+  test('接話自評以本機日曆安排今日、明日、3、7、14 天後', () async {
+    for (final (index, days) in [0, 1, 3, 7, 14].indexed) {
+      now = DateTime(2026, 12, 31, 23, 59);
+      final rating = ReplyRating.values[index];
+      await learning.reply('breakfast', rating);
+      final reply = learning.replies['breakfast']!;
+      expect(reply.rating, rating);
+      expect(reply.count, index + 1);
+      expect(reply.due, DateTime(2026, 12, 31 + days));
+      expect(reply.isDue, days == 0);
+      now = reply.due;
+      expect(reply.isDue, isTrue);
+    }
+  });
+
+  test('接話進度依題目獨立，連續自評不影響複習與測驗', () async {
+    final card = learning.cards.single;
+    await Future.wait([
+      learning.reply('a', ReplyRating.again),
+      learning.reply('b', ReplyRating.used),
+      learning.reply('a', ReplyRating.natural),
+    ]);
+    expect(learning.replies['a']!.count, 2);
+    expect(learning.replies['a']!.rating, ReplyRating.natural);
+    expect(learning.replies['b']!.count, 1);
+    expect(learning.cards.single, same(card));
+    expect(learning.attempts, 0);
+    expect(learning.history, isEmpty);
+    final book = Learning.persistent();
+    await expectLater(book.reply('a', ReplyRating.again), throwsStateError);
+    expect(book.replies, isEmpty);
+  });
 }

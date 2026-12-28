@@ -30,9 +30,20 @@ Future<void> main() async {
     await book.answer(Accent.hailu, row, QuizKind.spelling, false);
     await book.answer(Accent.hailu, row, QuizKind.listening, true);
     await book.answer(Accent.hailu, row, QuizKind.spelling, false);
+    await book.reply('a', ReplyRating.again);
+    await book.reply('a', ReplyRating.natural);
+    await book.reply('b', ReplyRating.hint);
+    final due = book.replies['a']!.due;
     await (await openDatabase('learning.db')).close();
     final restored = Learning.persistent();
     await restored.load();
+    if (restored.replies.length != 2 ||
+        restored.replies['a']!.rating != ReplyRating.natural ||
+        restored.replies['a']!.due != due ||
+        restored.replies['a']!.count != 2 ||
+        restored.replies['b']!.rating != ReplyRating.hint) {
+      throw StateError('接話進度不一致');
+    }
     if (restored.options.accent != Accent.sixian ||
         restored.options.repeats != 3 ||
         !restored.options.mandarinFirst) {
