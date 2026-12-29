@@ -30,6 +30,13 @@ Future<void> main() async {
     await book.answer(Accent.hailu, row, QuizKind.spelling, false);
     await book.answer(Accent.hailu, row, QuizKind.listening, true);
     await book.answer(Accent.hailu, row, QuizKind.spelling, false);
+    for (final a in Accent.values) {
+      for (final pair
+          in '1-8 5-7 9-10 34-84 69-70 81-82 85-86 79-78 77-78 5-6 81-84 67-8'
+              .split(' ')) {
+        await book.reply('${a.name}:$pair', ReplyRating.slow);
+      }
+    }
     await book.reply('a', ReplyRating.again);
     await book.reply('a', ReplyRating.natural);
     await book.reply('b', ReplyRating.hint);
@@ -37,7 +44,15 @@ Future<void> main() async {
     await (await openDatabase('learning.db')).close();
     final restored = Learning.persistent();
     await restored.load();
-    if (restored.replies.length != 2 ||
+    for (final e in book.replies.entries) {
+      final actual = restored.replies[e.key]!;
+      if (actual.count != e.value.count ||
+          actual.due != e.value.due ||
+          actual.rating != e.value.rating) {
+        throw StateError(e.key);
+      }
+    }
+    if (restored.replies.length != 26 ||
         restored.replies['a']!.rating != ReplyRating.natural ||
         restored.replies['a']!.due != due ||
         restored.replies['a']!.count != 2 ||

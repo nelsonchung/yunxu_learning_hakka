@@ -264,5 +264,593 @@
     "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=1",
     "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/86.mp3",
     "sha256": "bdea678361199bee929d00ffdda56adb79680610b45cf66b7dd516b106cd0443"
+  },
+  "1-15": {
+    "word": "這尾魚仔當萋！",
+    "meaning": "這條魚很新鮮！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/15.mp3",
+    "sha256": "914651ae45c51a86ab4f95b677fd6c590f302ae6e4337e7eb1dacf00d1f8079b"
+  },
+  "1-16": {
+    "word": "𠊎嘴燥，想食茶。",
+    "meaning": "我口渴，想喝茶。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/16.mp3",
+    "sha256": "cf45f4454b5b82891f91a00cdcbcd56c7a11ee0f9deccf459e49030ae4c9e712"
+  },
+  "1-44": {
+    "word": "有人在屋下無？",
+    "meaning": "有人在家嗎？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/44.mp3",
+    "sha256": "cde24f22a352d1b717feca6c722d9a9a0f6f94915fc08424a4a7f10126a44e82"
+  },
+  "1-45": {
+    "word": "阿爸無在屋下。",
+    "meaning": "爸爸不在家。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/45.mp3",
+    "sha256": "dcb38be0d680cdd7fc1c09be7ee810e5e8659843beb0d447d5a39c521fc26b57"
+  },
+  "1-46": {
+    "word": "阿姆還吂轉。",
+    "meaning": "媽媽還沒回家。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/46.mp3",
+    "sha256": "c3b22beeeaaa77c79ce9b3bf98c449f53d5d9c4d40a2cf1311d24b6c36c36ec4"
+  },
+  "1-47": {
+    "word": "正來尞！",
+    "meaning": "再見！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/47.mp3",
+    "sha256": "dc298024d04c7be41842ee2ae1ea59b951433ae1f5ea704dc78c14cbc3f3b326"
+  },
+  "1-48": {
+    "word": "順行！有閒正來尞！",
+    "meaning": "慢走！有空來玩！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/48.mp3",
+    "sha256": "58e472544527900e13dbf8cd9e569b620c76df513df096ae4e4899aaeae22940"
+  },
+  "1-51": {
+    "word": "你愛去哪位？",
+    "meaning": "你要去哪裡？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/51.mp3",
+    "sha256": "724c538bd9f1467928efffc2564e011a0c1667d2ad9dcf979602820f48038b79"
+  },
+  "1-52": {
+    "word": "請等一下！𠊎黏時過來！",
+    "meaning": "請稍等！我馬上過來！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/52.mp3",
+    "sha256": "d064351c582830a9074295c44bbdbd989ac9f1f3e937c4c956a0393de1aac33f"
+  },
+  "1-53": {
+    "word": "你慢到吔！",
+    "meaning": "你遲到了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/53.mp3",
+    "sha256": "73c0206135bf2ace0549e54f884635e0e0c7ab482d560f43c52cbec0231a81bd"
+  },
+  "1-54": {
+    "word": "較遽兜仔，會赴毋著吔！",
+    "meaning": "快點！快來不及了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/54.mp3",
+    "sha256": "890a9689aaf8f78d81e7262d5d5b11269617a62d518f9fda121173edab2be427"
+  },
+  "1-55": {
+    "word": "駛車仔愛細義！",
+    "meaning": "開車要小心！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/55.mp3",
+    "sha256": "5277fb7216219c150047f7ecb4c81473f60c2893743a05673a2c29ca4e0dae97"
+  },
+  "1-64": {
+    "word": "歇睏一下！",
+    "meaning": "休息一下！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/64.mp3",
+    "sha256": "36371599f2ded00b22602a0d91d9a4af7ba699608044946da238f7876bd7e868"
+  },
+  "1-71": {
+    "word": "失禮！",
+    "meaning": "對不起！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/71.mp3",
+    "sha256": "523ad27fbd673627dec45fb0c147ea23fedc54b818ebb2889a204cf31dc7cc90"
+  },
+  "1-73": {
+    "word": "無關係！",
+    "meaning": "沒關係！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/73.mp3",
+    "sha256": "579640327c0cb7cd1ac8eda0e55beb1f0f8f3cd91a2491cd361c8da7ad665de2"
+  },
+  "2-15": {
+    "word": "這尾魚仔當萋！",
+    "meaning": "這條魚很新鮮！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/15.mp3",
+    "sha256": "5c8dd07b7f5bff23be0035823d38823f9dd54bb7f5f29695cfcdd50b43eabf46"
+  },
+  "2-16": {
+    "word": "𠊎嘴渴，想食茶。",
+    "meaning": "我口渴，想喝茶。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/16.mp3",
+    "sha256": "4da8ddc206748087063a3e243ef2fa32a0d7244e8f12dd30b2e1d8cfb13ef4e2"
+  },
+  "2-44": {
+    "word": "有人在屋下無？",
+    "meaning": "有人在家嗎？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/44.mp3",
+    "sha256": "d43330f52aa790bbd42eefe017be5e4d9f40af27394ed784e16cd09cbcc97414"
+  },
+  "2-45": {
+    "word": "阿爸無在屋下。",
+    "meaning": "爸爸不在家。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/45.mp3",
+    "sha256": "3415d9425570be31abd9b309b440c750ea1a6a233b58e83a0275c2d5ab742c5c"
+  },
+  "2-46": {
+    "word": "阿姆還吂轉。",
+    "meaning": "媽媽還沒回家。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/46.mp3",
+    "sha256": "f1ed61a667bd6a5c97e05346f5daa9d31e012572fb85db240d43dc330e53ca2b"
+  },
+  "2-47": {
+    "word": "正來尞！",
+    "meaning": "再見！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/47.mp3",
+    "sha256": "0e93bcef8e4d59da20852a820186db75e3f193c41457f42299680cc877598c66"
+  },
+  "2-48": {
+    "word": "順行！有閒正來尞！",
+    "meaning": "慢走！有空來玩！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/48.mp3",
+    "sha256": "e077d8f068cad27a7ab11ef66ef80313d0bffba9e0b80790c1aaec225b04327b"
+  },
+  "2-51": {
+    "word": "你愛去哪位？",
+    "meaning": "你要去哪裡？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/51.mp3",
+    "sha256": "a354d76287cf5a3c9930c798ea6e6cea4c652eefef7925b76347fc6cf19a7ba7"
+  },
+  "2-52": {
+    "word": "請等一下！𠊎黏時過來！",
+    "meaning": "請稍等！我馬上過來！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/52.mp3",
+    "sha256": "6a99e10be75a3001932608fb541fc690be679b0d39d9b4032944ac9e07ee99c3"
+  },
+  "2-53": {
+    "word": "你慢到咧！",
+    "meaning": "你遲到了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/53.mp3",
+    "sha256": "cb55dfb69d6bacca8955d0c7a7915d86e3120bbc502bb17c79487314fbcef38e"
+  },
+  "2-54": {
+    "word": "遽兜！會赴毋著咧！",
+    "meaning": "快點！快來不及了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/54.mp3",
+    "sha256": "608299ef22b11665558f963a86efd9efc029077f24553a1ee99e700e6537ba80"
+  },
+  "2-55": {
+    "word": "駛車仔愛細義！",
+    "meaning": "開車要小心！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/55.mp3",
+    "sha256": "5137598891216b7d0b039c139265444b6a26c911d73b6e82947dcebad7d5e11c"
+  },
+  "2-64": {
+    "word": "歇睏一下！",
+    "meaning": "休息一下！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/64.mp3",
+    "sha256": "2b7f8d7db5d11142e5bf820ca5965a4b3e794038cba53e4e8298e9df859483be"
+  },
+  "2-71": {
+    "word": "失禮！",
+    "meaning": "對不起！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/71.mp3",
+    "sha256": "1d2db2fbda3c11525cc61918db678ed97154a49ee5ff96b84bb09bb3cd25cf10"
+  },
+  "2-73": {
+    "word": "毋怕！無關係！",
+    "meaning": "沒關係！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=1",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/73.mp3",
+    "sha256": "1d1d9d2528a0c11c83ef5297c0fa329e1b8c554bcca422964c0e82b321b5680c"
+  },
+  "1-v2-2": {
+    "word": "小姐/先生，𠊎愛點菜。",
+    "meaning": "小姐/先生，我要點菜。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/2.mp3",
+    "sha256": "aa65c909e01af8e936303da913f604d55e6e18b425c475ed1cf80c818027e2d4"
+  },
+  "1-v2-3": {
+    "word": "今晡日有買一送一个活動。",
+    "meaning": "今天有買一送一的活動。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/3.mp3",
+    "sha256": "856a0314c31a245dc7ef84374aafd460420a29e44b561b73e95a816911820f45"
+  },
+  "1-v2-5": {
+    "word": "𠊎愛點一份五號餐。",
+    "meaning": "請給我一份五號餐。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/5.mp3",
+    "sha256": "8003d2128a4c7179c1dadff4379a80c029ca965364b42bbf337aba807286fee0"
+  },
+  "1-v2-17": {
+    "word": "你愛食麼个飲料?",
+    "meaning": "你要喝什麼飲料？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/17.mp3",
+    "sha256": "574d9a10c69a9789835a401496e82fb6d81e495a618d2f941f2691d3151f49de"
+  },
+  "1-v2-18": {
+    "word": "天時多變化，愛著較燒暖兜仔。",
+    "meaning": "天氣多變化，要注意保暖。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=2&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/18.mp3",
+    "sha256": "1049e9b8971962111af03fb396bbd323a991e1d82a7aeb61abde38e6fe48f5d7"
+  },
+  "1-v2-26": {
+    "word": "敗勢(壞勢)！勞攪吔！",
+    "meaning": "不好意思，打擾了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/26.mp3",
+    "sha256": "7615f0136c53882d0ebf21381abeaf1d355c589199b0e5b80805a03809167302"
+  },
+  "1-v2-35": {
+    "word": "共下來去公園運動啊咧！",
+    "meaning": "一起去公園運動！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/35.mp3",
+    "sha256": "4660c8a969ca223eaefa3c8e26795ccf8a10f4ad0cf77f0fb491f930c4acc215"
+  },
+  "1-v2-36": {
+    "word": "下二擺再過約時間共下坐尞。",
+    "meaning": "下次再約時間聚聚。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/36.mp3",
+    "sha256": "ba320ebe4633ad4efda1a99f706df5f18f4b11fef15524d1e72a4fa67f6bdf32"
+  },
+  "1-v2-41": {
+    "word": "𠊎行路去郵局寄信仔。",
+    "meaning": "我走路去郵局寄信。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/41.mp3",
+    "sha256": "7736957492f40aa3c7ddce984da717675611c89f2e308ef1d124eebe78612362"
+  },
+  "1-v2-42": {
+    "word": "𠊎在十字路口等你。",
+    "meaning": "我在十字路口等你。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/42.mp3",
+    "sha256": "8c38f2303331123c4f4c583ae2a8641f64a21baa7381783a60f00b0646b82fc7"
+  },
+  "1-v2-49": {
+    "word": "定定仔行，毋使趕緊。",
+    "meaning": "慢慢的走，不必急。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/49.mp3",
+    "sha256": "bff854549fbd4d705efa30841eaa94f6222e86d224225503b955667d97117466"
+  },
+  "1-v2-61": {
+    "word": "今晡日天時異好。",
+    "meaning": "今天天氣不錯。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/61.mp3",
+    "sha256": "de0c2e8d88bd70150e1c1605420973e991e796dcad01dbf0f638374df8d68707"
+  },
+  "1-v2-62": {
+    "word": "昨晡日無閒歸日仔。",
+    "meaning": "昨天忙了一整天。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/62.mp3",
+    "sha256": "b0bb2150b77b73380b7e9f4e0cd49763e005ce21868390c76753bfaaaf11aa09"
+  },
+  "1-v2-64": {
+    "word": "天時變到異涼爽。",
+    "meaning": "天氣變得很涼爽。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/64.mp3",
+    "sha256": "12b3fded155ef4f27de50db68acf8ce5f65876a091cd55e24b7611fe1777d299"
+  },
+  "1-v2-75": {
+    "word": "𠊎當講等電話，請等一下仔。",
+    "meaning": "我正在電話中，請等一下。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/75.mp3",
+    "sha256": "96778bc5d9957736be61eb8150d633caf4aee2f08a6763fd6a0566d31da7306b"
+  },
+  "1-v2-77": {
+    "word": "𠊎無閒到會轉鉸毋得吔。",
+    "meaning": "我快忙不過來了。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/77.mp3",
+    "sha256": "a075bc0b04eb07003fde879f21398732d242f25106255829d7900789dcb26629"
+  },
+  "1-v2-78": {
+    "word": "𠊎昨暗晡反躁睡毋得。",
+    "meaning": "我昨天晚上失眠了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/78.mp3",
+    "sha256": "73fd653eff6b996a018a5bbbc075e3144ecabece48d475e624cbac9f5d153ba0"
+  },
+  "1-v2-80": {
+    "word": "天光朝晨正聯絡。",
+    "meaning": "明天早上再聯絡。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/80.mp3",
+    "sha256": "4bdfce211668f7f0aa90c48e46c10862fd6f32fc709f6f786ea09f1fc9d12da9"
+  },
+  "1-v2-81": {
+    "word": "𠊎會較細義兜仔。",
+    "meaning": "我會小心點。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/81.mp3",
+    "sha256": "7d6ad621cba5feb6b739c181a071bd4b0664bb52f682a0898441de45ea1448ec"
+  },
+  "1-v2-90": {
+    "word": "這個想法異好！",
+    "meaning": "這個主意很好！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/90.mp3",
+    "sha256": "730e540d9b9621e8ebe400193dbec80bab42bc29cd8a025c10e0d91755edc38b"
+  },
+  "1-v2-91": {
+    "word": "這個幾多錢？",
+    "meaning": "這個多少錢？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/91.mp3",
+    "sha256": "1192f3fee59d43f34c66ae61ad18dd9da325d5249320c18496ed2dd9e8145624"
+  },
+  "1-v2-92": {
+    "word": "這站仔無閒麼个？",
+    "meaning": "最近忙些什麼呢？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/92.mp3",
+    "sha256": "ff5426bdb49f24bb20a5a4fbf6173ae4ec27487376bf1c863da8e76907ca5fd9"
+  },
+  "1-v2-93": {
+    "word": "恁久仰般？",
+    "meaning": "最近怎麼樣？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/93.mp3",
+    "sha256": "c289093e8ceb05a9deb398887f893bb3719eff8ba1a0799d554b3d9a04d0f344"
+  },
+  "1-v2-95": {
+    "word": "請問需要麼个服務？",
+    "meaning": "請問需要什麼服務？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/95.mp3",
+    "sha256": "e2cd77edc877526345226ac77a970fee4218a0f556287d4a1618673e84385e96"
+  },
+  "1-v2-97": {
+    "word": "多謝若个照顧！",
+    "meaning": "謝謝你的照顧！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/97.mp3",
+    "sha256": "54d66eb5277c0159c859f80afcb0b35766dfe85bcd8c5a38f14cd0f7b05a2c2b"
+  },
+  "1-v2-99": {
+    "word": "聽起來真好！",
+    "meaning": "聽起來很不錯！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/99.mp3",
+    "sha256": "7e0ebdd8b1e545b67e3db717be4720c2548386753f57811d621918661e061ae3"
+  },
+  "1-v2-100": {
+    "word": "分𠊎想(愐)一下。",
+    "meaning": "讓我想一下。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=1&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/1/100.mp3",
+    "sha256": "a0be7db837e812f889bf176794d86d03d2586373f207920a87bfd29f279c3e4e"
+  },
+  "2-v2-2": {
+    "word": "小姐/先生，𠊎愛點菜。",
+    "meaning": "小姐/先生，我要點菜。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/2.mp3",
+    "sha256": "a03361d874b4578a2e256c67144f3177f60889d1471309acfcd2bf966d6a3050"
+  },
+  "2-v2-3": {
+    "word": "今晡日有買一送一个活動。",
+    "meaning": "今天有買一送一的活動。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/3.mp3",
+    "sha256": "d3a517ac86bc42fe6aa26120e53a4727e3c72f94130d1641e03c42946af9d516"
+  },
+  "2-v2-5": {
+    "word": "𠊎愛點一份五號餐。",
+    "meaning": "請給我一份五號餐。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/5.mp3",
+    "sha256": "3dc90ea56ebff308ed9969b6415e54ca04d378dfacdfd513130ce8aa5aac634a"
+  },
+  "2-v2-17": {
+    "word": "你愛食麼个飲料？",
+    "meaning": "你要喝什麼飲料？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/17.mp3",
+    "sha256": "cd50ae3887bf28410c93dd0e6595b1c6acde05f038697ad47b3673e320bcde2c"
+  },
+  "2-v2-18": {
+    "word": "天時多變化，愛著較燒暖兜。",
+    "meaning": "天氣多變化，要注意保暖。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=2&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/18.mp3",
+    "sha256": "41971e8d4b2a2c19e63f36d496ef6656342d8c9ad4bce07b5c4f2ebdcacc06bd"
+  },
+  "2-v2-26": {
+    "word": "敗勢！攪躁(勞攪)咧！",
+    "meaning": "不好意思，打擾了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=3&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/26.mp3",
+    "sha256": "11e54fe0cf56cd2634ebaa97395e72bb92b04e92177110b7b07e2e435b878431"
+  },
+  "2-v2-35": {
+    "word": "共下來去公園運動啊！",
+    "meaning": "一起去公園運動！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/35.mp3",
+    "sha256": "ead6477f0614a32eff0e95f91fe36a589966d84d21e3dd8aee9cf912444962e1"
+  },
+  "2-v2-36": {
+    "word": "下擺再過約時間共下坐尞。",
+    "meaning": "下次再約時間聚聚。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/36.mp3",
+    "sha256": "93424590844ecaa93a72a4d17d0b361556e60e777c33541bbba57101d63d9ea4"
+  },
+  "2-v2-41": {
+    "word": "𠊎行路去郵局寄信仔。",
+    "meaning": "我走路去郵局寄信。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/41.mp3",
+    "sha256": "4fcac221414e986bc046db0ea1ad8943a05eb987719bf589e0bd4950cefd42f4"
+  },
+  "2-v2-42": {
+    "word": "𠊎在十字路口等你。",
+    "meaning": "我在十字路口等你。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/42.mp3",
+    "sha256": "bf71354f7a42e57b8382e8fddf52a2369a58b870737a0dbdd1302a036643e0ba"
+  },
+  "2-v2-49": {
+    "word": "定定仔行，毋使趕緊。",
+    "meaning": "慢慢的走，不必急。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=4&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/49.mp3",
+    "sha256": "66bac11984bc9f16e167bbaf8feeba1fd03cbe629c60c756fbedcdc631715a51"
+  },
+  "2-v2-61": {
+    "word": "今晡日天時已好。",
+    "meaning": "今天天氣不錯。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/61.mp3",
+    "sha256": "7ebf3586632048e1e5887cc725cc323eb491902c112696f57c4224629bd3ab67"
+  },
+  "2-v2-62": {
+    "word": "昨晡日無閒歸日仔。",
+    "meaning": "昨天忙了一整天。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/62.mp3",
+    "sha256": "606a9f8ae0505a88473696a8dbb6382c1913903b044265b66dcd012259bbf709"
+  },
+  "2-v2-64": {
+    "word": "天時變到已涼爽。",
+    "meaning": "天氣變得很涼爽。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/64.mp3",
+    "sha256": "6bb525b8932288713bf8d150576f54ea29fd56cfa7ce89ec203acd6ee6ba277d"
+  },
+  "2-v2-75": {
+    "word": "𠊎當講等電話，請等一下。",
+    "meaning": "我正在電話中，請等一下。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/75.mp3",
+    "sha256": "e5ef67062189950b026e9b0872b31c1fa72aa6c830ad7683db6c22530aa4f9f8"
+  },
+  "2-v2-77": {
+    "word": "𠊎無閒到會轉鉸毋得咧。",
+    "meaning": "我快忙不過來了。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/77.mp3",
+    "sha256": "4d26ddb744997ab026ee4c8d4ae70083c3ed7c1bd7884e37902d3e817a009492"
+  },
+  "2-v2-78": {
+    "word": "𠊎昨暗晡反躁睡毋得。",
+    "meaning": "我昨天晚上失眠了！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/78.mp3",
+    "sha256": "13c6e69617d7755f624b68415570ee9c0d1b491b4e899449e43ab074a2a5a305"
+  },
+  "2-v2-80": {
+    "word": "韶朝晨正聯絡。",
+    "meaning": "明天早上再聯絡。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/80.mp3",
+    "sha256": "57550dbc0f4bcb8c5e6aca9021a8904c213623454d540f4b46099d4541859fcc"
+  },
+  "2-v2-81": {
+    "word": "𠊎會細義兜仔。",
+    "meaning": "我會小心點。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/81.mp3",
+    "sha256": "7609b1dbd955b2b74d6393648a2eb236c06530587d1c7ba8bd49b713f888cbb2"
+  },
+  "2-v2-90": {
+    "word": "這隻想法已好！",
+    "meaning": "這個主意很好！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/90.mp3",
+    "sha256": "7fa9a9562ae9ab629346d9ffac40508432d023a345e10188742b2e3a47c36576"
+  },
+  "2-v2-91": {
+    "word": "這个幾多錢？",
+    "meaning": "這個多少錢？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/91.mp3",
+    "sha256": "1a60e60d57301d736c70ee478c2085d2d0fbbbc3bf2732ddc39b78c473f31c60"
+  },
+  "2-v2-92": {
+    "word": "這站仔無閒麼个？",
+    "meaning": "最近忙些什麼呢？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/92.mp3",
+    "sha256": "c3c794ed76ad976c82c5c8490e062194eae20775d114f0c1b77fda6203a87e3a"
+  },
+  "2-v2-93": {
+    "word": "恁久仰般?",
+    "meaning": "最近怎麼樣？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/93.mp3",
+    "sha256": "41330c9fcd223f05913d951159711029e4a0051759185a69e97a97d2b96cdcb3"
+  },
+  "2-v2-95": {
+    "word": "請問需要麼个服務？",
+    "meaning": "請問需要什麼服務？",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/95.mp3",
+    "sha256": "bab4990fc884e68db30456d6065494053e5cb3f3a5e78444a6dadf03b6515605"
+  },
+  "2-v2-97": {
+    "word": "承蒙你个照顧！",
+    "meaning": "謝謝你的照顧！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/97.mp3",
+    "sha256": "0ef30f4e90cbdcb453a0634110d4eed71d5e8bf7458814a2ecedb9efc0b8e57e"
+  },
+  "2-v2-99": {
+    "word": "聽起來真好！",
+    "meaning": "聽起來很不錯！",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/99.mp3",
+    "sha256": "6e954d323af7079a0b3ad8242617a6f2238d744cd1d700b3ae23d13bd4ce271e"
+  },
+  "2-v2-100": {
+    "word": "分𠊎想一下。",
+    "meaning": "讓我想一下。",
+    "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=5&d=2&v=2",
+    "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/2/2/100.mp3",
+    "sha256": "87a5810eae826bdef8770e2dd4dea7f68f1224daefa213ce60cb208aa6526bf4"
   }
 }

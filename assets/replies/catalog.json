@@ -1,0 +1,381 @@
+[
+  {
+    "id": "breakfast",
+    "title": "早餐桌上",
+    "group": "在家",
+    "turns": [
+      {
+        "id": "1-8",
+        "context": "早上進廚房，媽媽正在準備早餐。",
+        "prompt": "1",
+        "answers": [
+          "8"
+        ]
+      },
+      {
+        "id": "5-7",
+        "context": "你剛起床，家人看你在找東西吃。",
+        "prompt": "5",
+        "answers": [
+          "7"
+        ]
+      },
+      {
+        "id": "9-10",
+        "context": "家人要去買早餐，你沒有特別想吃的。",
+        "prompt": "9",
+        "answers": [
+          "10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "help",
+    "title": "在家幫忙",
+    "group": "在家",
+    "turns": [
+      {
+        "id": "34-84",
+        "context": "天色暗了，你正好站在開關旁。",
+        "prompt": "34",
+        "answers": [
+          "84"
+        ]
+      },
+      {
+        "id": "69-70",
+        "context": "你幫忙開了燈，家人向你道謝。",
+        "prompt": "69",
+        "answers": [
+          "70"
+        ]
+      },
+      {
+        "id": "81-82",
+        "context": "弟弟想自己換燈泡，電源還沒關。",
+        "prompt": "81",
+        "answers": [
+          "82"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "photos",
+    "title": "家人聊天",
+    "group": "聯絡親友",
+    "turns": [
+      {
+        "id": "85-86",
+        "context": "家人指著老照片裡一位陌生人。",
+        "prompt": "85",
+        "answers": [
+          "86"
+        ]
+      },
+      {
+        "id": "79-78",
+        "context": "爸爸猜照片是在老家拍的，想跟你確認。",
+        "prompt": "79",
+        "answers": [
+          "78"
+        ]
+      },
+      {
+        "id": "77-78",
+        "context": "家人問還有沒有其他照片，你不確定。",
+        "prompt": "77",
+        "answers": [
+          "78"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dinner",
+    "title": "晚餐前後",
+    "group": "在家",
+    "turns": [
+      {
+        "id": "5-6",
+        "context": "你剛吃過點心，家人準備要煮晚餐。",
+        "prompt": "5",
+        "answers": [
+          "6"
+        ]
+      },
+      {
+        "id": "81-84",
+        "context": "媽媽想晚一點再開飯，你可以等。",
+        "prompt": "81",
+        "answers": [
+          "84"
+        ]
+      },
+      {
+        "id": "67-8",
+        "context": "吃過晚餐後，長輩打電話來問候。",
+        "prompt": "67",
+        "answers": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leave",
+    "title": "出門前的叮嚀",
+    "group": "在家",
+    "turns": [
+      {
+        "id": "leave.drive",
+        "context": "你拿起車鑰匙，爸爸在門口叮嚀你。",
+        "prompt": "55",
+        "answers": [
+          "v2-81"
+        ]
+      },
+      {
+        "id": "leave.where",
+        "context": "你拿著一封信出門，媽媽問你去哪。",
+        "prompt": "51",
+        "answers": [
+          "v2-41"
+        ]
+      },
+      {
+        "id": "leave.cold",
+        "context": "今天要騎車出門，長輩提醒你多穿一點。",
+        "prompt": "v2-18",
+        "answers": [
+          "69",
+          "v2-81"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "call",
+    "title": "打電話回家",
+    "group": "聯絡親友",
+    "turns": [
+      {
+        "id": "call.recent",
+        "context": "媽媽打來關心你的近況，聊聊昨天。",
+        "prompt": "v2-93",
+        "answers": [
+          "v2-62",
+          "v2-78"
+        ]
+      },
+      {
+        "id": "call.busy",
+        "context": "爸爸問最近在忙什麼。你手上的事快做不完了。",
+        "prompt": "v2-92",
+        "answers": [
+          "v2-77"
+        ]
+      },
+      {
+        "id": "call.later",
+        "context": "家人正在通話，你想改到明早再聯絡。",
+        "prompt": "v2-75",
+        "answers": [
+          "v2-80"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visit",
+    "title": "親友來訪與送客",
+    "group": "聯絡親友",
+    "turns": [
+      {
+        "id": "visit.welcome",
+        "context": "親戚來敲門，客氣地打了招呼。",
+        "prompt": "v2-26",
+        "answers": [
+          "73"
+        ]
+      },
+      {
+        "id": "visit.home",
+        "context": "有人來找爸媽，告訴來客誰不在。",
+        "prompt": "44",
+        "answers": [
+          "45",
+          "46"
+        ]
+      },
+      {
+        "id": "visit.bye",
+        "context": "親戚正要離開，邀他下次再來。",
+        "prompt": "47",
+        "answers": [
+          "48"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "walk",
+    "title": "約家人散步",
+    "group": "外出",
+    "turns": [
+      {
+        "id": "walk.invite",
+        "context": "天氣很好，想約家人一起運動。",
+        "prompt": "v2-61",
+        "answers": [
+          "v2-35"
+        ]
+      },
+      {
+        "id": "walk.accept",
+        "context": "家人邀你去公園，你覺得主意不錯。",
+        "prompt": "v2-35",
+        "answers": [
+          "v2-90",
+          "v2-99"
+        ]
+      },
+      {
+        "id": "walk.rain",
+        "context": "天氣轉涼了，想改天再一起出門。",
+        "prompt": "v2-64",
+        "answers": [
+          "v2-36"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pickup",
+    "title": "路口接人",
+    "group": "外出",
+    "turns": [
+      {
+        "id": "pickup.wait",
+        "context": "家人已經到路口了，你就快到。",
+        "prompt": "v2-42",
+        "answers": [
+          "52"
+        ]
+      },
+      {
+        "id": "pickup.late",
+        "context": "接人時你晚到了，先道個歉。",
+        "prompt": "53",
+        "answers": [
+          "71"
+        ]
+      },
+      {
+        "id": "pickup.rush",
+        "context": "家人催你加快腳步，其實還有時間。",
+        "prompt": "54",
+        "answers": [
+          "v2-49"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "order",
+    "title": "買早餐與飲料",
+    "group": "外出",
+    "turns": [
+      {
+        "id": "order.menu",
+        "context": "你在早餐店櫃檯，已經看好菜單。",
+        "prompt": "v2-95",
+        "answers": [
+          "v2-2",
+          "v2-5"
+        ]
+      },
+      {
+        "id": "order.meal",
+        "context": "店員問要吃什麼，你想點套餐。",
+        "prompt": "9",
+        "answers": [
+          "v2-5"
+        ]
+      },
+      {
+        "id": "order.drink",
+        "context": "家人要幫你帶飲料，說說你的偏好。",
+        "prompt": "v2-17",
+        "answers": [
+          "16",
+          "10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "care",
+    "title": "關心長輩",
+    "group": "聯絡親友",
+    "turns": [
+      {
+        "id": "care.rest",
+        "context": "爸爸說昨晚沒睡好，勸他休息。",
+        "prompt": "v2-78",
+        "answers": [
+          "64"
+        ]
+      },
+      {
+        "id": "care.tired",
+        "context": "媽媽說昨天忙了一整天，問她餓不餓。",
+        "prompt": "v2-62",
+        "answers": [
+          "5",
+          "67"
+        ]
+      },
+      {
+        "id": "care.thanks",
+        "context": "長輩感謝你這幾天的照顧。",
+        "prompt": "v2-97",
+        "answers": [
+          "70"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "title": "市場買菜",
+    "group": "外出",
+    "turns": [
+      {
+        "id": "market.price",
+        "context": "攤販介紹今天的優惠，你想先問價錢。",
+        "prompt": "v2-3",
+        "answers": [
+          "v2-91"
+        ]
+      },
+      {
+        "id": "market.fish",
+        "context": "家人看中一尾新鮮的魚，換你開口問價。",
+        "prompt": "15",
+        "answers": [
+          "v2-91"
+        ]
+      },
+      {
+        "id": "market.decide",
+        "context": "家人問可不可以買下來，你想再考慮。",
+        "prompt": "81",
+        "answers": [
+          "v2-100"
+        ]
+      }
+    ]
+  }
+]

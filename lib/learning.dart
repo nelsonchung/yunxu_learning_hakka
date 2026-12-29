@@ -163,6 +163,7 @@ class Learning extends ChangeNotifier {
       'due': due.toIso8601String(),
       'count': count,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
+    _replies.remove(id);
     _replies[id] = ReplyProgress._(rating, due, count, _now);
     notifyListeners();
   });
@@ -294,7 +295,7 @@ class Learning extends ChangeNotifier {
       prompt_id TEXT PRIMARY KEY, rating TEXT NOT NULL,
       due TEXT NOT NULL, count INTEGER NOT NULL)''');
     _replies.clear();
-    for (final data in await db.query('scene_replies')) {
+    for (final data in await db.query('scene_replies', orderBy: 'rowid')) {
       _replies[data['prompt_id'] as String] = ReplyProgress._(
         ReplyRating.values.byName(data['rating'] as String),
         DateTime.parse(data['due'] as String),
